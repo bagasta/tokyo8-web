@@ -26,6 +26,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
+      alternates: {
+        languages: {
+          id: absoluteUrl("/company-profile"),
+          en: absoluteUrl("/en/company-profile"),
+          ja: absoluteUrl("/ja/company-profile"),
+          "x-default": absoluteUrl("/company-profile"),
+        },
+      },
     },
     {
       url: absoluteUrl("/llms.txt"),
@@ -58,5 +66,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     alternates: { languages: { id: absoluteUrl("/"), en: absoluteUrl("/en"), ja: absoluteUrl("/ja"), "x-default": absoluteUrl("/") } },
   }));
 
-  return [...staticRoutes, ...localizedRoutes, ...aiRoutes];
+  const localizedCompanyProfiles: MetadataRoute.Sitemap = locales.filter((locale) => locale !== "id").map((locale) => ({
+    url: absoluteUrl(localizedPath(locale, "/company-profile")),
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.75,
+    alternates: {
+      languages: {
+        id: absoluteUrl("/company-profile"),
+        en: absoluteUrl("/en/company-profile"),
+        ja: absoluteUrl("/ja/company-profile"),
+        "x-default": absoluteUrl("/company-profile"),
+      },
+    },
+  }));
+
+  return [...staticRoutes, ...localizedRoutes, ...localizedCompanyProfiles, ...aiRoutes];
 }

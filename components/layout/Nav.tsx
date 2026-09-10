@@ -39,7 +39,7 @@ export default function Nav({ locale = "id", path = "/" }: { locale?: Locale; pa
     { label: t(locale, "nav.proof"), href: localizedPath(locale, "/#validasi") },
     { label: t(locale, "nav.economy"), href: localizedPath(locale, "/#ekonomi") },
     { label: t(locale, "nav.partnership"), href: localizedPath(locale, "/#kontak") },
-    { label: t(locale, "nav.profile"), href: "/company-profile" },
+    { label: t(locale, "nav.profile"), href: localizedPath(locale, "/company-profile") },
   ];
 
   return (

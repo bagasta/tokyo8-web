@@ -6,7 +6,7 @@ export default function Footer({ locale = "id" }: { locale?: Locale }) {
   const cols = [
     { h: t(locale, "footer.products"), links: [{ label: t(locale, "footer.how"), href: localizedPath(locale, "/#cara-kerja") }, { label: t(locale, "footer.proof"), href: localizedPath(locale, "/#validasi") }, { label: t(locale, "footer.certification"), href: localizedPath(locale, "/#cara-kerja") }] },
     { h: t(locale, "footer.partnership"), links: [{ label: t(locale, "footer.consult"), href: localizedPath(locale, "/#kontak") }, { label: t(locale, "footer.partner"), href: localizedPath(locale, "/#kontak") }, { label: t(locale, "footer.distributor"), href: localizedPath(locale, "/#kontak") }] },
-    { h: t(locale, "footer.company"), links: [{ label: t(locale, "footer.profile"), href: "/company-profile" }, { label: t(locale, "footer.japan"), href: localizedPath(locale, "/#cara-kerja") }, { label: t(locale, "footer.contact"), href: localizedPath(locale, "/#kontak") }] },
+    { h: t(locale, "footer.company"), links: [{ label: t(locale, "footer.profile"), href: localizedPath(locale, "/company-profile") }, { label: t(locale, "footer.japan"), href: localizedPath(locale, "/#cara-kerja") }, { label: t(locale, "footer.contact"), href: localizedPath(locale, "/#kontak") }] },
   ];
   return (
     <footer className="border-t border-ink/[0.08] bg-earth-50">
