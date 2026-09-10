@@ -82,10 +82,10 @@ export default function AiAccessMenu({ scrolled }: AiAccessMenuProps) {
         aria-expanded={open}
         aria-label="Open AI access menu"
         className={
-          "inline-flex h-10 items-center gap-2 rounded-md px-3 text-sm font-semibold transition-all " +
+          "inline-flex items-center gap-2 text-sm font-semibold transition-colors " +
           (scrolled
-            ? "text-ink hover:bg-white hover:text-azure-800"
-            : "text-white hover:bg-white/10")
+            ? "text-ink/65 hover:text-azure-800"
+            : "text-white/80 hover:text-white")
         }
       >
         <Bot size={17} />
