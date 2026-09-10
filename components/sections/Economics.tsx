@@ -19,8 +19,8 @@ export default function Economics({ locale }: { locale: Locale }) {
       <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
 
         <div className="text-center max-w-xl mx-auto">
-          <h2 className="text-[2.2rem] font-semibold leading-[1.1] text-ink sm:text-[3rem]">
-            {t(locale, "economy.title").split("\n").map((line, index) => <span key={line}>{index ? <br /> : null}{line}</span>)}
+          <h2 className="whitespace-pre-line text-[2.2rem] font-semibold leading-[1.1] text-ink sm:text-[3rem]">
+            {t(locale, "economy.title")}
           </h2>
           <p className="mt-5 text-[1rem] leading-7 text-ink/60">
             {t(locale, "economy.body")}
