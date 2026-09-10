@@ -148,6 +148,19 @@ export const Check = (p: { size?: number; className?: string }) => (
   <Icon {...p} d={<path d="m5 12 4.5 4.5L19 7" />} />
 );
 
+export const Menu = (p: { size?: number; className?: string }) => (
+  <Icon
+    {...p}
+    d={
+      <>
+        <path d="M4 7h16" />
+        <path d="M4 12h16" />
+        <path d="M4 17h16" />
+      </>
+    }
+  />
+);
+
 export const X = (p: { size?: number; className?: string }) => (
   <Icon
     {...p}

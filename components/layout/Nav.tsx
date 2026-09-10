@@ -4,16 +4,43 @@ import Link from "next/link";
 import Image from "next/image";
 import AiAccessMenu from "@/components/ai/AiAccessMenu";
 import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
+import { Menu, X } from "@/components/ui/icons";
 import { localizedPath, t, type Locale } from "@/lib/i18n";
 
 export default function Nav({ locale = "id", path = "/" }: { locale?: Locale; path?: string }) {
   const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", handler, { passive: true });
     return () => window.removeEventListener("scroll", handler);
   }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [mobileMenuOpen]);
+
+  const navItems = [
+    { label: t(locale, "nav.solutions"), href: localizedPath(locale, "/#solusi") },
+    { label: t(locale, "nav.how"), href: localizedPath(locale, "/#cara-kerja") },
+    { label: t(locale, "nav.proof"), href: localizedPath(locale, "/#validasi") },
+    { label: t(locale, "nav.economy"), href: localizedPath(locale, "/#ekonomi") },
+    { label: t(locale, "nav.partnership"), href: localizedPath(locale, "/#kontak") },
+    { label: t(locale, "nav.profile"), href: "/company-profile" },
+  ];
 
   return (
     <header className={
@@ -52,14 +79,7 @@ export default function Nav({ locale = "id", path = "/" }: { locale?: Locale; pa
           "ml-auto hidden items-center gap-6 text-[0.84rem] font-medium xl:flex 2xl:gap-7 " +
           (scrolled ? "text-ink/65" : "text-white/75")
         }>
-          {[
-            { label: t(locale, "nav.solutions"), href: localizedPath(locale, "/#solusi") },
-            { label: t(locale, "nav.how"), href: localizedPath(locale, "/#cara-kerja") },
-            { label: t(locale, "nav.proof"), href: localizedPath(locale, "/#validasi") },
-            { label: t(locale, "nav.economy"), href: localizedPath(locale, "/#ekonomi") },
-            { label: t(locale, "nav.partnership"), href: localizedPath(locale, "/#kontak") },
-            { label: t(locale, "nav.profile"), href: "/company-profile" },
-          ].map((item) => (
+          {navItems.map((item) => (
             <a
               key={item.label}
               href={item.href}
@@ -73,7 +93,7 @@ export default function Nav({ locale = "id", path = "/" }: { locale?: Locale; pa
           ))}
         </nav>
 
-        <div className="ml-6 flex shrink-0 items-center gap-5">
+        <div className="ml-6 hidden shrink-0 items-center gap-5 xl:flex">
           <LanguageSwitcher locale={locale} path={path} scrolled={scrolled} />
           <AiAccessMenu scrolled={scrolled} />
           <Link
@@ -88,7 +108,73 @@ export default function Nav({ locale = "id", path = "/" }: { locale?: Locale; pa
             {t(locale, "nav.contact")}
           </Link>
         </div>
+
+        <button
+          type="button"
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-navigation"
+          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          onClick={() => setMobileMenuOpen((open) => !open)}
+          className={
+            "ml-auto inline-flex h-11 w-11 items-center justify-center transition-colors xl:hidden " +
+            (scrolled ? "text-ink hover:text-azure-800" : "text-white hover:text-azure-200")
+          }
+        >
+          {mobileMenuOpen ? <X size={22} /> : <Menu size={23} />}
+        </button>
       </div>
+
+      {mobileMenuOpen ? (
+        <div
+          id="mobile-navigation"
+          className={
+            "max-h-[calc(100vh-5rem)] overflow-y-auto border-t xl:hidden " +
+            (scrolled ? "border-ink/[0.08] bg-earth-50/98 text-ink" : "border-white/10 bg-ink/[0.98] text-white")
+          }
+        >
+          <div className="mx-auto w-full max-w-[90rem] px-5 pb-6 pt-2 sm:px-6">
+            <nav aria-label="Mobile navigation">
+              {navItems.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={
+                    "flex min-h-12 items-center border-b text-[0.97rem] font-medium transition-colors " +
+                    (scrolled
+                      ? "border-ink/[0.08] text-ink/75 hover:text-azure-800"
+                      : "border-white/10 text-white/80 hover:text-white")
+                  }
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+
+            <div className={"mt-4 flex flex-col gap-1 border-b pb-4 " + (scrolled ? "border-ink/[0.08]" : "border-white/10")}>
+              <div className="flex min-h-12 items-center justify-between">
+                <span className={"text-[0.72rem] font-semibold uppercase tracking-[0.12em] " + (scrolled ? "text-ink/45" : "text-white/45")}>{t(locale, "nav.language")}</span>
+                <LanguageSwitcher locale={locale} path={path} scrolled={scrolled} showLabel />
+              </div>
+              <div className="flex min-h-12 items-center justify-between">
+                <span className={"text-[0.72rem] font-semibold uppercase tracking-[0.12em] " + (scrolled ? "text-ink/45" : "text-white/45")}>{t(locale, "nav.information")}</span>
+                <AiAccessMenu scrolled={scrolled} showLabel />
+              </div>
+            </div>
+
+            <Link
+              href={localizedPath(locale, "/#kontak")}
+              onClick={() => setMobileMenuOpen(false)}
+              className={
+                "mt-4 inline-flex min-h-11 items-center text-[0.95rem] font-semibold transition-colors " +
+                (scrolled ? "text-azure-800 hover:text-azure-600" : "text-azure-200 hover:text-white")
+              }
+            >
+              {t(locale, "nav.contact")}
+            </Link>
+          </div>
+        </div>
+      ) : null}
     </header>
   );
 }

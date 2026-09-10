@@ -5,6 +5,7 @@ import { Bot, ChevDown, Copy, ExternalLink, FileText, Globe } from "@/components
 
 type AiAccessMenuProps = {
   scrolled: boolean;
+  showLabel?: boolean;
 };
 
 const fallbackUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://tokyo8.id").replace(/\/+$/, "");
@@ -12,7 +13,7 @@ const fallbackUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://tokyo8.id").re
 const getPrompt = (pageUrl: string) =>
   `Baca halaman TOKYO8 ini dan jelaskan poin pentingnya untuk calon petani, distributor, atau mitra B2B: ${pageUrl}`;
 
-export default function AiAccessMenu({ scrolled }: AiAccessMenuProps) {
+export default function AiAccessMenu({ scrolled, showLabel = false }: AiAccessMenuProps) {
   const [open, setOpen] = useState(false);
   const [pageUrl] = useState(() =>
     typeof window === "undefined" ? fallbackUrl : window.location.href.split("#")[0],
@@ -82,14 +83,14 @@ export default function AiAccessMenu({ scrolled }: AiAccessMenuProps) {
         aria-expanded={open}
         aria-label="Open AI access menu"
         className={
-          "inline-flex items-center gap-2 text-sm font-semibold transition-colors " +
+          "inline-flex min-h-11 items-center gap-2 text-sm font-semibold transition-colors " +
           (scrolled
             ? "text-ink/65 hover:text-azure-800"
             : "text-white/80 hover:text-white")
         }
       >
         <Bot size={17} />
-        <span className="hidden 2xl:inline">AI Access</span>
+        <span className={showLabel ? "" : "hidden 2xl:inline"}>AI Access</span>
         <ChevDown size={15} className={open ? "rotate-180 transition-transform" : "transition-transform"} />
       </button>
 
