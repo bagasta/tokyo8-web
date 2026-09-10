@@ -84,12 +84,12 @@ export default function AiAccessMenu({ scrolled }: AiAccessMenuProps) {
         className={
           "inline-flex h-10 items-center gap-2 rounded-md px-3 text-sm font-semibold transition-all " +
           (scrolled
-            ? "bg-white text-ink ring-1 ring-ink/10 hover:bg-azure-50 hover:text-azure-800"
-            : "bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-sm hover:bg-white/25")
+            ? "text-ink hover:bg-white hover:text-azure-800"
+            : "text-white hover:bg-white/10")
         }
       >
         <Bot size={17} />
-        <span className="hidden sm:inline">AI Access</span>
+        <span className="hidden 2xl:inline">AI Access</span>
         <ChevDown size={15} className={open ? "rotate-180 transition-transform" : "transition-transform"} />
       </button>
 
