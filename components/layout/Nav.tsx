@@ -48,11 +48,12 @@ export default function Nav() {
 
         <nav className="hidden items-center gap-7 text-[0.86rem] font-medium md:flex">
           {[
-            { label: "Solusi", href: "#solusi" },
-            { label: "Cara Kerja", href: "#cara-kerja" },
-            { label: "Bukti Lapangan", href: "#validasi" },
-            { label: "Efisiensi", href: "#ekonomi" },
-            { label: "Kemitraan", href: "#kontak" },
+            { label: "Solusi", href: "/#solusi" },
+            { label: "Cara Kerja", href: "/#cara-kerja" },
+            { label: "Bukti Lapangan", href: "/#validasi" },
+            { label: "Efisiensi", href: "/#ekonomi" },
+            { label: "Kemitraan", href: "/#kontak" },
+            { label: "Profil Perusahaan", href: "/company-profile" },
           ].map((item) => (
             <a
               key={item.label}
@@ -69,8 +70,8 @@ export default function Nav() {
 
         <div className="flex items-center gap-2">
           <AiAccessMenu scrolled={scrolled} />
-          <a
-            href="#kontak"
+          <Link
+            href="/#kontak"
             className={
               "hidden h-10 items-center rounded-md px-5 text-sm font-semibold transition-all lg:inline-flex " +
               (scrolled
@@ -79,7 +80,7 @@ export default function Nav() {
             }
           >
             Hubungi Kami
-          </a>
+          </Link>
         </div>
       </div>
     </header>

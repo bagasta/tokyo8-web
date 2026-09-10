@@ -3,11 +3,15 @@ import { readFileSync, existsSync } from "fs";
 import { join } from "path";
 import Link from "next/link";
 import { Metadata } from "next";
-import { getAiDoc } from "@/data/ai-docs";
+import { aiDocs, getAiDoc } from "@/data/ai-docs";
 import { absoluteUrl, siteConfig } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string[] }>;
+}
+
+export function generateStaticParams() {
+  return aiDocs.map((doc) => ({ slug: doc.slug.split("/") }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

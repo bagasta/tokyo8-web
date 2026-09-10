@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/seo";
 
+export const dynamic = "force-static";
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: siteConfig.title,
@@ -15,7 +17,7 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ["business", "productivity", "agriculture"],
     icons: [
       {
-        src: "/logo-square.svg",
+        src: "/icon.svg",
         sizes: "any",
         type: "image/svg+xml",
         purpose: "any",

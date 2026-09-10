@@ -2,9 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 
 const cols = [
-  { h: "Produk", links: [{ label: "Cara Kerja Mikroba", href: "#cara-kerja" }, { label: "Bukti Lapangan", href: "#validasi" }, { label: "Sertifikasi JAS Organik", href: "#" }] },
-  { h: "Kemitraan", links: [{ label: "Konsultasi Agronomi", href: "#kontak" }, { label: "Mitra B2B", href: "#kontak" }, { label: "Distributor", href: "#kontak" }] },
-  { h: "Perusahaan", links: [{ label: "Tentang TOKYO8", href: "#" }, { label: "Teknologi Jepang", href: "#" }, { label: "Kontak", href: "#kontak" }] },
+  { h: "Produk", links: [{ label: "Cara Kerja Mikroba", href: "/#cara-kerja" }, { label: "Bukti Lapangan", href: "/#validasi" }, { label: "Sertifikasi JAS Organik", href: "/#cara-kerja" }] },
+  { h: "Kemitraan", links: [{ label: "Konsultasi Agronomi", href: "/#kontak" }, { label: "Mitra B2B", href: "/#kontak" }, { label: "Distributor", href: "/#kontak" }] },
+  { h: "Perusahaan", links: [{ label: "Company Profile", href: "/company-profile" }, { label: "Teknologi Jepang", href: "/#cara-kerja" }, { label: "Kontak", href: "/#kontak" }] },
 ];
 
 export default function Footer() {

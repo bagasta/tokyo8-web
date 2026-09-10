@@ -1,0 +1,12 @@
+.git
+.next
+node_modules
+npm-debug.log*
+Dockerfile
+docker-compose*.yml
+.env*
+README.md
+AGENTS.md
+CLAUDE.md
+Brand Guideline
+Documentations Photo

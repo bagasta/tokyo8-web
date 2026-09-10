@@ -119,7 +119,6 @@ export default function AiAccessMenu({ scrolled }: AiAccessMenuProps) {
                 target={item.href.startsWith("http") ? "_blank" : undefined}
                 rel={item.href.startsWith("http") ? "noreferrer" : undefined}
                 onClick={() => {
-                  item.onClick?.();
                   setOpen(false);
                 }}
                 className="flex items-center gap-3 rounded-md px-3 py-2.5 transition-colors hover:bg-white/8"

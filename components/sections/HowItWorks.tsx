@@ -17,8 +17,8 @@ const steps = [
   {
     n: "01",
     icon: <Beaker size={24} />,
-    title: "Inokulasi Tanah",
-    desc: "Mikroba aktif dimasukkan langsung ke zona akar untuk membangun ekosistem tanah dari dalam.",
+    title: "Aktivasi Biologis",
+    desc: "Senyawa biostimulan diaplikasikan langsung ke zona perakaran untuk memicu reaksi metabolisme dan menghidupkan kembali ekosistem alami tanah dari dalam.",
   },
   {
     n: "02",

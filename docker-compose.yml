@@ -1,0 +1,39 @@
+services:
+  web:
+    build:
+      context: .
+    image: tokyo8-web:latest
+    container_name: tokyo8-web
+    restart: always
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_SITE_URL: https://tokyo8.id
+      HOSTNAME: 0.0.0.0
+      PORT: 3000
+    networks:
+      - root_default
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: root_default
+      traefik.http.routers.tokyo8-web.entrypoints: web,websecure
+      traefik.http.routers.tokyo8-web.rule: Host(`tokyo8.id`)
+      traefik.http.routers.tokyo8-web.tls: "true"
+      traefik.http.routers.tokyo8-web.tls.certresolver: mytlschallenge
+      traefik.http.routers.tokyo8-web.tls.domains[0].main: tokyo8.id
+      traefik.http.routers.tokyo8-web-www.entrypoints: web,websecure
+      traefik.http.routers.tokyo8-web-www.rule: Host(`www.tokyo8.id`)
+      traefik.http.routers.tokyo8-web-www.tls: "true"
+      traefik.http.routers.tokyo8-web-www.tls.certresolver: mytlschallenge
+      traefik.http.routers.tokyo8-web-www.tls.domains[0].main: www.tokyo8.id
+      traefik.http.routers.tokyo8-web-www.service: tokyo8-web
+      traefik.http.services.tokyo8-web.loadbalancer.server.port: "3000"
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+networks:
+  root_default:
+    external: true

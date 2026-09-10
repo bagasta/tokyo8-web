@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { aiDocs } from "@/data/ai-docs";
 import { absoluteUrl } from "@/lib/seo";
 
+export const dynamic = "force-static";
+
 const now = new Date();
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -16,6 +18,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: absoluteUrl("/ai-ready"),
       lastModified: now,
       changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: absoluteUrl("/company-profile"),
+      lastModified: now,
+      changeFrequency: "monthly",
       priority: 0.8,
     },
     {
