@@ -25,6 +25,14 @@ const companyDetails = [
   ["Email", "tokyodelapan@gmail.com"],
 ];
 
+const partners = [
+  { name: "NIO — Mega Inovasi Organik", src: "/partners/nio.png", width: 708, height: 282 },
+  { name: "Trubus — Sentra Bibit Tanaman & Sarana Pertanian", src: "/partners/trubus.png", width: 447, height: 447 },
+  { name: "CAN", src: "/partners/can.png", width: 422, height: 473 },
+  { name: "Elevam", src: "/partners/elevam.png", width: 447, height: 447 },
+  { name: "Kementerian Desa dan Pembangunan Daerah Tertinggal", src: "/partners/kemendes-pdt.png", width: 447, height: 447 },
+];
+
 export default function CompanyProfilePage() {
   return (
     <main className="min-h-screen bg-earth-50">
@@ -95,6 +103,26 @@ export default function CompanyProfilePage() {
         </div>
       </section>
 
+      <section className="border-b border-ink/[0.07] bg-earth-50">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:px-10 lg:py-28">
+          <div>
+            <p className="text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-azure-700">Business · About Us</p>
+            <h2 className="mt-4 max-w-2xl text-[2rem] font-semibold leading-tight text-ink sm:text-[2.7rem]">Berakar dari Jepang, bertumbuh untuk pertanian Indonesia.</h2>
+          </div>
+          <div className="max-w-2xl text-[1rem] leading-8 text-ink/65">
+            <p>
+              TOKYO8 GLOBAL didirikan oleh perusahaan induk kami, Taiyo Yuka Co. Sejak berdiri pada 1963, Taiyo Yuka berkomitmen pada daur ulang sumber daya dan upcycling melalui teknologi yang menjawab kebutuhan masyarakat.
+            </p>
+            <p className="mt-5">
+              Berlandaskan visi pendiri, bisnis grup telah bergerak menuju berbagai tujuan pembangunan berkelanjutan bahkan sebelum SDGs diperkenalkan. TOKYO8 merupakan salah satu wujud komitmen tersebut: inovasi upcycling yang membawa teknologi mikroba Jepang ke sektor pertanian.
+            </p>
+            <p className="mt-5">
+              Melalui TOKYO8, kami mengambil bagian dalam tantangan global untuk mengurangi kemiskinan—SDG 1: <em>No Poverty</em>—dengan mendorong solusi pertanian yang lebih produktif, efisien, dan berkelanjutan.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className="bg-earth-50">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-[1fr_0.9fr] lg:px-10 lg:py-28">
           <div>
@@ -155,6 +183,32 @@ export default function CompanyProfilePage() {
         </div>
       </section>
 
+      <section className="border-b border-ink/[0.07] bg-white">
+        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
+          <div className="max-w-2xl">
+            <p className="text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-azure-700">Kemitraan</p>
+            <h2 className="mt-4 text-[2rem] font-semibold leading-tight text-ink sm:text-[2.7rem]">Mitra yang bertumbuh bersama kami.</h2>
+            <p className="mt-5 text-[1rem] leading-8 text-ink/60">TOKYO8 Indonesia bekerja sama dengan organisasi dan pelaku pertanian untuk memperluas penerapan solusi biologis di Indonesia.</p>
+          </div>
+
+          <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden border border-ink/[0.08] bg-ink/[0.08] sm:grid-cols-3 lg:grid-cols-5">
+            {partners.map((partner) => (
+              <figure key={partner.name} className="flex min-h-36 items-center justify-center bg-white p-5 sm:min-h-40 sm:p-6">
+                <Image
+                  src={partner.src}
+                  alt={partner.name}
+                  width={partner.width}
+                  height={partner.height}
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                  className="max-h-20 max-w-full object-contain"
+                  style={{ height: "auto", width: "auto" }}
+                />
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="bg-earth-50">
         <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
           <div className="max-w-xl">
@@ -212,6 +266,10 @@ export default function CompanyProfilePage() {
             },
             telephone: "08222-10000-89",
             email: "tokyodelapan@gmail.com",
+            parentOrganization: {
+              "@type": "Organization",
+              name: "Taiyo Yuka Co.",
+            },
           }),
         }}
       />
