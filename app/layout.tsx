@@ -29,6 +29,12 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "/",
+    languages: {
+      id: "/",
+      en: "/en",
+      ja: "/ja",
+      "x-default": "/",
+    },
     types: {
       "text/plain": siteConfig.links.llms,
       "text/markdown": "/ai/produk/tokyo8.md",

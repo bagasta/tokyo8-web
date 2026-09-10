@@ -13,19 +13,16 @@ export const metadata: Metadata = {
   alternates: { canonical: "/company-profile" },
   openGraph: {
     title: "Company Profile — TOKYO8",
-    description:
-      "Mengenal visi, misi, solusi, legalitas, dan komitmen pertanian biologis TOKYO8 Indonesia.",
+    description: "Mengenal visi, misi, solusi, sertifikasi, dan komitmen pertanian biologis TOKYO8 Indonesia.",
     url: "/company-profile",
   },
 };
 
 const companyDetails = [
   ["Nama resmi", "PT Tokyo Delapan Indonesia"],
-  ["Berdiri sejak", "22 Februari 2023"],
   ["Kantor pusat", "Alamanda Tower Lantai 2, Cilandak, Jakarta Selatan"],
   ["Telepon", "08222-10000-89"],
   ["Email", "tokyodelapan@gmail.com"],
-  ["Website", "tokyo8global.com · tokyo8.id"],
 ];
 
 export default function CompanyProfilePage() {
@@ -207,7 +204,6 @@ export default function CompanyProfilePage() {
             "@type": "Organization",
             name: "PT Tokyo Delapan Indonesia",
             url: absoluteUrl("/company-profile"),
-            foundingDate: "2023-02-22",
             address: {
               "@type": "PostalAddress",
               streetAddress: "Alamanda Tower 2nd Floor, Cilandak",

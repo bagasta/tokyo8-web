@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { aiDocs } from "@/data/ai-docs";
 import { absoluteUrl } from "@/lib/seo";
+import { locales, localizedPath } from "@/lib/i18n";
 
 export const dynamic = "force-static";
 
@@ -49,5 +50,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ]);
 
-  return [...staticRoutes, ...aiRoutes];
+  const localizedRoutes: MetadataRoute.Sitemap = locales.filter((locale) => locale !== "id").map((locale) => ({
+    url: absoluteUrl(localizedPath(locale)),
+    lastModified: now,
+    changeFrequency: "weekly" as const,
+    priority: 0.9,
+    alternates: { languages: { id: absoluteUrl("/"), en: absoluteUrl("/en"), ja: absoluteUrl("/ja"), "x-default": absoluteUrl("/") } },
+  }));
+
+  return [...staticRoutes, ...localizedRoutes, ...aiRoutes];
 }

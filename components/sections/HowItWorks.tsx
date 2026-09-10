@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { Beaker, Sprout, Shield } from "@/components/ui/icons";
+import { t, type Locale } from "@/lib/i18n";
 
 type Particle = { left: number; delay: number; duration: number; size: number; opacity: number };
 
@@ -13,28 +14,25 @@ const createParticles = (): Particle[] =>
     opacity: 0.06 + Math.random() * 0.1,
   }));
 
-const steps = [
+const steps = (locale: Locale) => [
   {
     n: "01",
     icon: <Beaker size={24} />,
-    title: "Aktivasi Biologis",
-    desc: "Senyawa biostimulan diaplikasikan langsung ke zona perakaran untuk memicu reaksi metabolisme dan menghidupkan kembali ekosistem alami tanah dari dalam.",
+    title: t(locale, "how.oneTitle"), desc: t(locale, "how.oneBody"),
   },
   {
     n: "02",
     icon: <Sprout size={24} />,
-    title: "Aktivasi Perakaran",
-    desc: "Konsorsium mikroba bekerja memperluas jangkauan akar agar tanaman lebih optimal menyerap nutrisi.",
+    title: t(locale, "how.twoTitle"), desc: t(locale, "how.twoBody"),
   },
   {
     n: "03",
     icon: <Shield size={24} />,
-    title: "Ketahanan Jangka Panjang",
-    desc: "Populasi mikroba tumbuh secara mandiri, menjaga kesuburan tanah musim demi musim.",
+    title: t(locale, "how.threeTitle"), desc: t(locale, "how.threeBody"),
   },
 ];
 
-export default function HowItWorks() {
+export default function HowItWorks({ locale }: { locale: Locale }) {
   // Client-only: random values must not run during SSR.
   const [particles, setParticles] = useState<Particle[]>([]);
   useEffect(() => {
@@ -68,15 +66,15 @@ export default function HowItWorks() {
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10 py-24 lg:py-32">
         <div className="text-center max-w-2xl mx-auto">
           <h2 className="text-[2.2rem] font-semibold leading-[1.1] text-white sm:text-[3rem]">
-            Cara kerjanya<br />sederhana.
+            {t(locale, "how.title").split("\n").map((line, index) => <span key={line}>{index ? <br /> : null}{line}</span>)}
           </h2>
           <p className="mt-5 text-[1rem] leading-7 text-white/60">
-            Pendekatan biologis yang memperbaiki tanah dari dalam — bukan menutupi gejalanya.
+            {t(locale, "how.body")}
           </p>
         </div>
 
         <div className="mt-[4.5rem] grid gap-5 md:grid-cols-3 lg:gap-8">
-          {steps.map((s) => (
+          {steps(locale).map((s) => (
             <div
               key={s.n}
               className="group relative rounded-lg border border-white/[0.11] p-8 backdrop-blur-md transition-all hover:border-azure-200/35 lg:p-10"

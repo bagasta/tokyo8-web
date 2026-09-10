@@ -1,19 +1,19 @@
 import Link from "next/link";
 import Image from "next/image";
+import { localizedPath, t, type Locale } from "@/lib/i18n";
 
-const cols = [
-  { h: "Produk", links: [{ label: "Cara Kerja Mikroba", href: "/#cara-kerja" }, { label: "Bukti Lapangan", href: "/#validasi" }, { label: "Sertifikasi JAS Organik", href: "/#cara-kerja" }] },
-  { h: "Kemitraan", links: [{ label: "Konsultasi Agronomi", href: "/#kontak" }, { label: "Mitra B2B", href: "/#kontak" }, { label: "Distributor", href: "/#kontak" }] },
-  { h: "Perusahaan", links: [{ label: "Company Profile", href: "/company-profile" }, { label: "Teknologi Jepang", href: "/#cara-kerja" }, { label: "Kontak", href: "/#kontak" }] },
-];
-
-export default function Footer() {
+export default function Footer({ locale = "id" }: { locale?: Locale }) {
+  const cols = [
+    { h: t(locale, "footer.products"), links: [{ label: t(locale, "footer.how"), href: localizedPath(locale, "/#cara-kerja") }, { label: t(locale, "footer.proof"), href: localizedPath(locale, "/#validasi") }, { label: t(locale, "footer.certification"), href: localizedPath(locale, "/#cara-kerja") }] },
+    { h: t(locale, "footer.partnership"), links: [{ label: t(locale, "footer.consult"), href: localizedPath(locale, "/#kontak") }, { label: t(locale, "footer.partner"), href: localizedPath(locale, "/#kontak") }, { label: t(locale, "footer.distributor"), href: localizedPath(locale, "/#kontak") }] },
+    { h: t(locale, "footer.company"), links: [{ label: t(locale, "footer.profile"), href: localizedPath(locale, "/company-profile") }, { label: t(locale, "footer.japan"), href: localizedPath(locale, "/#cara-kerja") }, { label: t(locale, "footer.contact"), href: localizedPath(locale, "/#kontak") }] },
+  ];
   return (
     <footer className="border-t border-ink/[0.08] bg-earth-50">
       <div className="mx-auto max-w-7xl px-6 lg:px-10 py-14">
         <div className="grid md:grid-cols-[1.4fr_1fr_1fr_1fr] gap-10">
           <div className="max-w-xs">
-            <Link href="/">
+            <Link href={localizedPath(locale)}>
               <Image
                 src="/logo-horizontal.svg"
                 alt="TOKYO8"
@@ -24,7 +24,7 @@ export default function Footer() {
               />
             </Link>
             <p className="mt-4 text-[0.92rem] leading-7 text-ink/60">
-              Konsentrat mikroba pelindung tanaman berteknologi Jepang — mendukung tanah lebih hidup dan efisiensi nutrisi yang berkelanjutan.
+              {t(locale, "footer.description")}
             </p>
           </div>
           {cols.map((c) => (
@@ -41,7 +41,7 @@ export default function Footer() {
           ))}
         </div>
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-ink/[0.07] pt-7 sm:flex-row">
-          <p className="text-[0.85rem] text-ink/45">© 2026 TOKYO8. Hak cipta dilindungi.</p>
+          <p className="text-[0.85rem] text-ink/45">{t(locale, "footer.rights")}</p>
           <div className="flex items-center gap-4">
             <a
               href="/llms.txt"

@@ -1,38 +1,25 @@
 import Image from "next/image";
 import { Check, ArrowRight, ShoppingBag, Factory } from "@/components/ui/icons";
+import { lines, t, type Locale } from "@/lib/i18n";
 
-const solutions = [
+const solutions = (locale: Locale) => [
   {
-    tag: "Untuk Petani & Kebun",
-    title: "Beli Pupuk Hayati",
-    desc: "Konsentrat mikroba siap pakai. Tinggal aplikasikan ke lahan Anda — cocok untuk semua jenis tanaman.",
+    tag: t(locale, "solutions.farmerTag"), title: t(locale, "solutions.farmerTitle"), desc: t(locale, "solutions.farmerBody"),
     image: "/docs/pegang-padi.png",
-    points: [
-      "Produk siap pakai, mudah diaplikasikan",
-      "Bersertifikat JAS Organik",
-      "Tersedia eceran hingga grosir",
-    ],
-    cta: "Beli Produk",
+    points: lines(locale, "solutions.farmerPoints"), cta: t(locale, "solutions.buy"),
     icon: <ShoppingBag size={18} />,
     featured: false,
   },
   {
-    tag: "Untuk Perkebunan & Estate",
-    title: "Sewa Pabrik Portabel (LCU)",
-    desc: "Produksi pupuk hayati sendiri di lokasi. Unit produksi portabel untuk kebutuhan skala besar dengan biaya jauh lebih efisien.",
+    tag: t(locale, "solutions.estateTag"), title: t(locale, "solutions.estateTitle"), desc: t(locale, "solutions.estateBody"),
     image: "/docs/nuang-mikroba.jpg",
-    points: [
-      "Produksi mandiri di lokasi kebun",
-      "Biaya per liter jauh lebih rendah",
-      "Pendampingan teknis penuh dari tim kami",
-    ],
-    cta: "Info Sewa Pabrik",
+    points: lines(locale, "solutions.estatePoints"), cta: t(locale, "solutions.factory"),
     icon: <Factory size={18} />,
     featured: true,
   },
 ];
 
-export default function Solutions() {
+export default function Solutions({ locale }: { locale: Locale }) {
   return (
     <section id="solusi" className="relative border-t border-ink/[0.06] bg-earth-50">
       <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
@@ -40,19 +27,19 @@ export default function Solutions() {
         <div className="text-center max-w-xl mx-auto mb-16">
           <span className="inline-flex items-center gap-2 text-[0.76rem] font-semibold uppercase text-azure-700">
             <span className="h-px w-6 bg-azure-500/50" />
-            Solusi TOKYO8
+            {t(locale, "solutions.eyebrow")}
             <span className="h-px w-6 bg-azure-500/50" />
           </span>
           <h2 className="mt-5 text-[2.2rem] font-semibold leading-[1.08] text-ink sm:text-[3rem]">
-            Dua cara bermitra.
+            {t(locale, "solutions.title")}
           </h2>
           <p className="mt-5 text-[1rem] leading-7 text-ink/60">
-            Pilih membeli produk siap pakai, atau produksi sendiri dengan pabrik portabel kami.
+            {t(locale, "solutions.body")}
           </p>
         </div>
 
         <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2 lg:gap-7">
-          {solutions.map((s) => (
+          {solutions(locale).map((s) => (
             <div
               key={s.title}
               className={

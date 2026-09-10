@@ -2,6 +2,7 @@
 import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import { Quote, Sprout, ChevLeft, ChevRight, MapPin } from "@/components/ui/icons";
+import { t, type Locale } from "@/lib/i18n";
 
 const reviews = [
   { id: "r1", quote: "Tanah kami terasa jauh lebih gembur. Perakaran tanaman lebih sehat dari sebelumnya.", name: "Pak Hardi", role: "Manajer Kebun", region: "Sumatra Utara", img: "/docs/padi.jpg" },
@@ -13,7 +14,7 @@ const reviews = [
 
 const regions = ["Sumatra", "Jawa", "Kalimantan", "Sulawesi"];
 
-export default function FieldProof() {
+export default function FieldProof({ locale }: { locale: Locale }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
@@ -50,10 +51,10 @@ export default function FieldProof() {
 
         <div className="text-center max-w-xl mx-auto">
           <h2 className="text-[2.2rem] font-semibold leading-[1.1] text-ink sm:text-[3rem]">
-            Dibuktikan<br />di lapangan.
+            {t(locale, "proof.title").split("\n").map((line, index) => <span key={line}>{index ? <br /> : null}{line}</span>)}
           </h2>
           <p className="mt-5 text-[1rem] leading-7 text-ink/60">
-            Diterapkan di berbagai kondisi lahan Indonesia — dari musim kering hingga curah hujan tinggi.
+            {t(locale, "proof.body")}
           </p>
           <div className="mt-6 flex items-center justify-center flex-wrap gap-2">
             {regions.map((r) => (

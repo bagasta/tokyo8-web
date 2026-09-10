@@ -19,7 +19,7 @@ export default function robots(): MetadataRoute.Robots {
           "Google-Extended",
           "CCBot",
         ],
-        allow: ["/", "/ai-ready", "/ai/", "/llms.txt"],
+        allow: ["/", "/en", "/ja", "/ai-ready", "/ai/", "/llms.txt", "/sitemap.xml"],
       },
     ],
     sitemap: absoluteUrl("/sitemap.xml"),

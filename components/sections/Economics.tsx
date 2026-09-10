@@ -1,4 +1,5 @@
 import { Coins, Check, X, Sprout, ArrowRight } from "@/components/ui/icons";
+import { lines, t, type Locale } from "@/lib/i18n";
 
 function CompareRow({ ok, children }: { ok: boolean; children: React.ReactNode }) {
   return (
@@ -11,22 +12,18 @@ function CompareRow({ ok, children }: { ok: boolean; children: React.ReactNode }
   );
 }
 
-const stats = [
-  { value: "30–40%", label: "Efisiensi pupuk kimia" },
-  { value: "1.500+", label: "Strain mikroba aktif" },
-];
-
-export default function Economics() {
+export default function Economics({ locale }: { locale: Locale }) {
+  const stats = [{ value: "30–40%", label: t(locale, "economy.efficiency") }, { value: "1.500+", label: t(locale, "economy.strains") }];
   return (
     <section id="ekonomi" className="relative border-t border-azure-100 bg-azure-50/60">
       <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
 
         <div className="text-center max-w-xl mx-auto">
           <h2 className="text-[2.2rem] font-semibold leading-[1.1] text-ink sm:text-[3rem]">
-            Lebih hemat.<br />Lebih efisien.
+            {t(locale, "economy.title").split("\n").map((line, index) => <span key={line}>{index ? <br /> : null}{line}</span>)}
           </h2>
           <p className="mt-5 text-[1rem] leading-7 text-ink/60">
-            TOKYO8 membantu mengoptimalkan serapan pupuk yang sudah ada — bukan menambah beban biaya.
+            {t(locale, "economy.body")}
           </p>
         </div>
 
@@ -45,38 +42,32 @@ export default function Economics() {
               <span className="grid h-10 w-10 place-items-center rounded-md bg-earth-100 text-earth-700">
                 <Coins size={18} />
               </span>
-              <h3 className="text-[0.95rem] font-semibold text-ink/65">Kimia Saja</h3>
+              <h3 className="text-[0.95rem] font-semibold text-ink/65">{t(locale, "economy.chemical")}</h3>
             </div>
             <ul className="space-y-3">
-              <CompareRow ok={false}>Harga NPK & Urea terus naik</CompareRow>
-              <CompareRow ok={false}>Tanah makin padat setiap musim</CompareRow>
-              <CompareRow ok={false}>Biaya sulit diprediksi</CompareRow>
-              <CompareRow ok={false}>Serapan nutrisi tidak optimal</CompareRow>
+              {lines(locale, "economy.chemicalPoints").map((point) => <CompareRow key={point} ok={false}>{point}</CompareRow>)}
             </ul>
           </div>
 
           <div className="relative rounded-lg bg-white p-7 ring-1 ring-azure-300 shadow-lg shadow-azure-900/10">
             <span className="absolute -top-3 right-5 rounded-md bg-azure-700 px-3 py-1 text-[0.68rem] font-semibold uppercase text-white">
-              Direkomendasikan
+              {t(locale, "economy.recommended")}
             </span>
             <div className="flex items-center gap-3 mb-6">
               <span className="grid h-10 w-10 place-items-center rounded-md bg-azure-700 text-white shadow-md shadow-azure-900/15">
                 <Sprout size={18} />
               </span>
-              <h3 className="text-[0.95rem] font-semibold text-ink">TOKYO8 + Pupuk Makro</h3>
+              <h3 className="text-[0.95rem] font-semibold text-ink">{t(locale, "economy.combo")}</h3>
             </div>
             <ul className="space-y-3">
-              <CompareRow ok>Serapan NPK lebih optimal</CompareRow>
-              <CompareRow ok>Tanah makin sehat & gembur</CompareRow>
-              <CompareRow ok>Biaya nutrisi lebih terkendali</CompareRow>
-              <CompareRow ok>Berkelanjutan musim demi musim</CompareRow>
+              {lines(locale, "economy.comboPoints").map((point) => <CompareRow key={point} ok>{point}</CompareRow>)}
             </ul>
           </div>
         </div>
 
         <div className="mt-10 text-center">
           <a href="#kontak" className="inline-flex items-center gap-2 text-[0.9rem] font-semibold text-azure-700 transition-colors hover:text-azure-500">
-            Konsultasikan kebutuhan lahan Anda
+            {t(locale, "economy.cta")}
             <ArrowRight size={16} />
           </a>
         </div>

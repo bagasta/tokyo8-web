@@ -1,12 +1,11 @@
 import { Bot, Building2, Store, MessageCircle, ArrowRight, ExternalLink, Calendar } from "@/components/ui/icons";
+import { t, type Locale } from "@/lib/i18n";
 
-const channels = [
+const channels = (locale: Locale) => [
   {
     icon: <Bot size={20} />,
     accent: "bg-[#25D366]",
-    title: "Konsultasi AI Gratis",
-    desc: "Rekomendasi dosis dan solusi tanaman instan via WhatsApp — 24/7.",
-    cta: "Mulai Chat",
+    title: t(locale, "contact.aiTitle"), desc: t(locale, "contact.aiBody"), cta: t(locale, "contact.chat"),
     ctaIcon: <MessageCircle size={15} />,
     ctaColor: "bg-[#25D366] hover:bg-[#20bd5a] text-white",
     href: "https://wa.me/6282221000089",
@@ -14,9 +13,7 @@ const channels = [
   {
     icon: <Building2 size={20} />,
     accent: "bg-azure-700",
-    title: "Kemitraan & Distributor",
-    desc: "Untuk perkebunan, distributor wilayah, dan program ketahanan pangan desa.",
-    cta: "Hubungi Tim Bisnis",
+    title: t(locale, "contact.partnerTitle"), desc: t(locale, "contact.partnerBody"), cta: t(locale, "contact.business"),
     ctaIcon: <ArrowRight size={15} />,
     ctaColor: "bg-azure-700 hover:bg-azure-600 text-white",
     href: "https://wa.me/6285156549760",
@@ -24,31 +21,29 @@ const channels = [
   {
     icon: <Store size={20} />,
     accent: "bg-earth-700",
-    title: "Pembelian Eceran",
-    desc: "Pesan langsung secara online di Tokopedia.",
-    cta: "Beli di Tokopedia",
+    title: t(locale, "contact.retailTitle"), desc: t(locale, "contact.retailBody"), cta: t(locale, "contact.buy"),
     ctaIcon: <ExternalLink size={15} />,
     ctaColor: "bg-earth-700 hover:bg-earth-500 text-white",
     href: "https://www.tokopedia.com/tokyo8-indonesia",
   },
 ];
 
-export default function ContactSection() {
+export default function ContactSection({ locale }: { locale: Locale }) {
   return (
     <section id="kontak" className="relative border-t border-ink/[0.06] bg-white">
       <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
 
         <div className="text-center max-w-lg mx-auto">
           <h2 className="text-[2.2rem] font-semibold leading-[1.1] text-ink sm:text-[3rem]">
-            Siap memulai?
+            {t(locale, "contact.title")}
           </h2>
           <p className="mt-5 text-[1rem] leading-7 text-ink/60">
-            Pilih cara yang paling sesuai untuk Anda.
+            {t(locale, "contact.body")}
           </p>
         </div>
 
         <div className="mx-auto mt-14 grid max-w-4xl gap-4 md:grid-cols-3">
-          {channels.map((ch) => (
+          {channels(locale).map((ch) => (
             <div
               key={ch.title}
               className="flex flex-col rounded-lg bg-earth-50 p-7 ring-1 ring-ink/[0.07] transition-all hover:-translate-y-0.5 hover:bg-white hover:shadow-lg hover:shadow-ink/[0.05] hover:ring-azure-200"
@@ -84,10 +79,10 @@ export default function ContactSection() {
           <div className="max-w-2xl">
             <div className="mb-3 h-1 w-14 rounded-full bg-azure-500" />
             <p className="text-[1.35rem] font-semibold leading-tight text-white sm:text-[1.55rem]">
-              Siap membangun ketahanan pertanian bersama?
+              {t(locale, "contact.ctaTitle")}
             </p>
             <p className="mt-2 max-w-xl text-[0.94rem] leading-6 text-white/62">
-              Diskusikan kebutuhan lahan, distribusi wilayah, atau rencana produksi mandiri bersama tim TOKYO8.
+              {t(locale, "contact.ctaBody")}
             </p>
           </div>
 
@@ -97,13 +92,13 @@ export default function ContactSection() {
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-azure-500 px-6 text-[0.92rem] font-semibold text-ink shadow-lg shadow-azure-500/20 transition-all hover:bg-azure-300"
             >
               <Calendar size={16} />
-              Jadwalkan Konsultasi
+              {t(locale, "contact.schedule")}
             </a>
             <a
               href="#"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 text-[0.92rem] font-semibold text-white ring-1 ring-white/22 transition-all hover:bg-white/10 hover:ring-azure-300/55"
             >
-              Kemitraan B2B
+              {t(locale, "contact.b2b")}
               <ArrowRight size={16} />
             </a>
           </div>

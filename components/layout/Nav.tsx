@@ -3,8 +3,10 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import AiAccessMenu from "@/components/ai/AiAccessMenu";
+import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
+import { localizedPath, t, type Locale } from "@/lib/i18n";
 
-export default function Nav() {
+export default function Nav({ locale = "id", path = "/" }: { locale?: Locale; path?: string }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -22,7 +24,7 @@ export default function Nav() {
     }>
       <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-6 lg:px-10">
 
-        <Link href="/" className="flex items-center">
+        <Link href={localizedPath(locale)} className="flex items-center">
           {scrolled ? (
             <Image
               src="/logo-horizontal.svg"
@@ -48,12 +50,12 @@ export default function Nav() {
 
         <nav className="hidden items-center gap-7 text-[0.86rem] font-medium md:flex">
           {[
-            { label: "Solusi", href: "/#solusi" },
-            { label: "Cara Kerja", href: "/#cara-kerja" },
-            { label: "Bukti Lapangan", href: "/#validasi" },
-            { label: "Efisiensi", href: "/#ekonomi" },
-            { label: "Kemitraan", href: "/#kontak" },
-            { label: "Profil Perusahaan", href: "/company-profile" },
+            { label: t(locale, "nav.solutions"), href: localizedPath(locale, "/#solusi") },
+            { label: t(locale, "nav.how"), href: localizedPath(locale, "/#cara-kerja") },
+            { label: t(locale, "nav.proof"), href: localizedPath(locale, "/#validasi") },
+            { label: t(locale, "nav.economy"), href: localizedPath(locale, "/#ekonomi") },
+            { label: t(locale, "nav.partnership"), href: localizedPath(locale, "/#kontak") },
+            { label: t(locale, "nav.profile"), href: localizedPath(locale, "/company-profile") },
           ].map((item) => (
             <a
               key={item.label}
@@ -69,9 +71,10 @@ export default function Nav() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <LanguageSwitcher locale={locale} path={path} scrolled={scrolled} />
           <AiAccessMenu scrolled={scrolled} />
           <Link
-            href="/#kontak"
+            href={localizedPath(locale, "/#kontak")}
             className={
               "hidden h-10 items-center rounded-md px-5 text-sm font-semibold transition-all lg:inline-flex " +
               (scrolled
@@ -79,7 +82,7 @@ export default function Nav() {
                 : "bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-sm hover:bg-white/25")
             }
           >
-            Hubungi Kami
+            {t(locale, "nav.contact")}
           </Link>
         </div>
       </div>
