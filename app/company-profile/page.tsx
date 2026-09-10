@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
-import { Award, Building2, Factory, FileText, Globe, MapPin, Microbe, Sprout } from "@/components/ui/icons";
+import { Award, Building2, Factory, Globe, MapPin, Microbe, Sprout } from "@/components/ui/icons";
 import { absoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -26,13 +26,6 @@ const companyDetails = [
   ["Telepon", "08222-10000-89"],
   ["Email", "tokyodelapan@gmail.com"],
   ["Website", "tokyo8global.com · tokyo8.id"],
-];
-
-const legalities = [
-  ["Akta Pendirian", "08", "Diterbitkan 22 Februari 2023"],
-  ["NIB", "0803230054792", "Diterbitkan 8 Maret 2023"],
-  ["Izin Edar", "080323005479200030001", "Diterbitkan 28 Juni 2024"],
-  ["HAKI", "DID2024051632", "Diterbitkan 13 Juni 2024"],
 ];
 
 export default function CompanyProfilePage() {
@@ -166,8 +159,8 @@ export default function CompanyProfilePage() {
       </section>
 
       <section className="bg-earth-50">
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-[1fr_1fr] lg:px-10 lg:py-28">
-          <div>
+        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
+          <div className="max-w-xl">
             <p className="text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-azure-700">Sertifikasi</p>
             <div className="mt-6 flex items-center gap-5 rounded-lg border border-azure-200 bg-white p-7 shadow-sm">
               <span className="grid h-13 w-13 place-items-center rounded-full bg-azure-500/15 text-azure-700"><Award size={25} /></span>
@@ -186,23 +179,6 @@ export default function CompanyProfilePage() {
                   <address className="mt-2 not-italic text-[0.96rem] leading-7 text-ink/65">Alamanda Tower Lantai 2,<br />Cilandak, Jakarta Selatan</address>
                 </div>
               </div>
-            </div>
-          </div>
-
-          <div>
-            <p className="text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-azure-700">Legalitas perusahaan</p>
-            <h2 className="mt-4 text-[2rem] font-semibold leading-tight text-ink sm:text-[2.55rem]">Beroperasi secara resmi di Indonesia.</h2>
-            <p className="mt-5 max-w-xl text-[0.98rem] leading-7 text-ink/60">Legalitas kami telah diakui oleh kementerian terkait untuk mendukung operasional dan distribusi yang andal bagi para mitra.</p>
-            <div className="mt-8 space-y-3">
-              {legalities.map(([label, number, issued]) => (
-                <div key={label} className="flex gap-4 rounded-lg bg-white p-5 ring-1 ring-ink/[0.07]">
-                  <span className="mt-0.5 text-azure-700"><FileText size={19} /></span>
-                  <div>
-                    <p className="font-semibold text-ink">{label} <span className="font-mono text-[0.86rem] font-medium text-ink/60">{number}</span></p>
-                    <p className="mt-1 text-[0.86rem] text-ink/55">{issued}</p>
-                  </div>
-                </div>
-              ))}
             </div>
           </div>
         </div>
