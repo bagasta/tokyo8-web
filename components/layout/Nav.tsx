@@ -29,20 +29,20 @@ export default function Nav({ locale = "id", path = "/" }: { locale?: Locale; pa
             <Image
               src="/logo-horizontal.svg"
               alt="TOKYO8"
-              width={136}
-              height={40}
+              width={184}
+              height={80}
               className=""
-              style={{ height: "2.1rem", width: "auto" }}
+              style={{ height: "4rem", width: "auto" }}
               priority
             />
 	          ) : (
             <Image
               src="/logo-horizontal.svg"
               alt="TOKYO8"
-              width={128}
-              height={40}
+              width={184}
+              height={80}
               className="brightness-0 invert"
-              style={{ height: "2rem", width: "auto" }}
+              style={{ height: "4rem", width: "auto" }}
               priority
             />
           )}
