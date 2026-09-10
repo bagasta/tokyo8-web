@@ -47,10 +47,6 @@
     100% { transform: translateY(50%); }
   }
 
-  @keyframes partnerMarquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
 }
 
 html, body { margin: 0; background: #ffffff; }
@@ -65,12 +61,9 @@ body {
 ::selection { background: #a6edfb; color: #0d1f26; }
 
 @media (prefers-reduced-motion: reduce) {
-  .floaty, .partner-marquee-track { animation: none !important; }
+  .floaty { animation: none !important; }
 }
 
 .doc-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
 .doc-scroll::-webkit-scrollbar-thumb { background: rgba(20,136,157,0.3); border-radius: 8px; }
 .doc-scroll::-webkit-scrollbar-track { background: transparent; }
-
-.partner-marquee-track { animation: partnerMarquee 24s linear infinite; }
-.partner-marquee-track:hover { animation-play-state: paused; }

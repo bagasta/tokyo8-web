@@ -97,31 +97,38 @@ export default function CompanyProfilePage() {
       </section>
 
       <section className="border-b border-ink/[0.07] bg-earth-50">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:px-10 lg:py-28">
-          <div>
-            <p className="text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-azure-700">Business · About Us</p>
-            <h2 className="mt-4 max-w-2xl text-[2rem] font-semibold leading-tight text-ink sm:text-[2.7rem]">Berakar dari Jepang, bertumbuh untuk pertanian Indonesia.</h2>
-            <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-lg bg-ink shadow-xl shadow-ink/10">
+        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
+          <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-end lg:gap-16">
+            <div>
+              <p className="text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-azure-700">Business · About Us</p>
+              <h2 className="mt-4 max-w-2xl text-[2rem] font-semibold leading-tight text-ink sm:text-[2.7rem]">Berakar dari Jepang, bertumbuh untuk pertanian Indonesia.</h2>
+            </div>
+            <div className="max-w-2xl text-[1rem] leading-8 text-ink/65">
+              <p>
+                TOKYO8 GLOBAL didirikan oleh perusahaan induk kami, Taiyo Yuka Co. Sejak berdiri pada 1963, Taiyo Yuka berkomitmen pada daur ulang sumber daya dan upcycling melalui teknologi yang menjawab kebutuhan masyarakat.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-12 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-start lg:gap-16">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-ink shadow-xl shadow-ink/10">
               <Image
                 src="/docs/tokyo8-upcycling-japan.webp"
                 alt="Lanskap pertanian dan fasilitas pengolahan sumber daya di Jepang"
                 fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                sizes="(max-width: 1024px) 100vw, 58vw"
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/25 via-transparent to-transparent" />
             </div>
-          </div>
-          <div className="max-w-2xl text-[1rem] leading-8 text-ink/65">
-            <p>
-              TOKYO8 GLOBAL didirikan oleh perusahaan induk kami, Taiyo Yuka Co. Sejak berdiri pada 1963, Taiyo Yuka berkomitmen pada daur ulang sumber daya dan upcycling melalui teknologi yang menjawab kebutuhan masyarakat.
-            </p>
-            <p className="mt-5">
-              Berlandaskan visi pendiri, bisnis grup telah bergerak menuju berbagai tujuan pembangunan berkelanjutan bahkan sebelum SDGs diperkenalkan. TOKYO8 merupakan salah satu wujud komitmen tersebut: inovasi upcycling yang membawa teknologi mikroba Jepang ke sektor pertanian.
-            </p>
-            <p className="mt-5">
-              Melalui TOKYO8, kami mengambil bagian dalam tantangan global untuk mengurangi kemiskinan—SDG 1: <em>No Poverty</em>—dengan mendorong solusi pertanian yang lebih produktif, efisien, dan berkelanjutan.
-            </p>
+            <div className="max-w-xl text-[1rem] leading-8 text-ink/65">
+              <p>
+                Berlandaskan visi pendiri, bisnis grup telah bergerak menuju berbagai tujuan pembangunan berkelanjutan bahkan sebelum SDGs diperkenalkan. TOKYO8 merupakan salah satu wujud komitmen tersebut: inovasi upcycling yang membawa teknologi mikroba Jepang ke sektor pertanian.
+              </p>
+              <p className="mt-5">
+                Melalui TOKYO8, kami mengambil bagian dalam tantangan global untuk mengurangi kemiskinan—SDG 1: <em>No Poverty</em>—dengan mendorong solusi pertanian yang lebih produktif, efisien, dan berkelanjutan.
+              </p>
+            </div>
           </div>
         </div>
       </section>
