@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
+import PartnerCarousel from "@/components/company/PartnerCarousel";
 import { Award, Building2, Factory, Globe, MapPin, Microbe, Sprout } from "@/components/ui/icons";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -23,14 +24,6 @@ const companyDetails = [
   ["Kantor pusat", "Alamanda Tower Lantai 2, Cilandak, Jakarta Selatan"],
   ["Telepon", "08222-10000-89"],
   ["Email", "tokyodelapan@gmail.com"],
-];
-
-const partners = [
-  { name: "NIO — Mega Inovasi Organik", src: "/partners/nio.png", width: 708, height: 282 },
-  { name: "Trubus — Sentra Bibit Tanaman & Sarana Pertanian", src: "/partners/trubus.png", width: 447, height: 447 },
-  { name: "CAN", src: "/partners/can.png", width: 422, height: 473 },
-  { name: "Elevam", src: "/partners/elevam.png", width: 447, height: 447 },
-  { name: "Kementerian Desa dan Pembangunan Daerah Tertinggal", src: "/partners/kemendes-pdt.png", width: 447, height: 447 },
 ];
 
 export default function CompanyProfilePage() {
@@ -108,6 +101,16 @@ export default function CompanyProfilePage() {
           <div>
             <p className="text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-azure-700">Business · About Us</p>
             <h2 className="mt-4 max-w-2xl text-[2rem] font-semibold leading-tight text-ink sm:text-[2.7rem]">Berakar dari Jepang, bertumbuh untuk pertanian Indonesia.</h2>
+            <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-lg bg-ink shadow-xl shadow-ink/10">
+              <Image
+                src="/docs/tokyo8-upcycling-japan.webp"
+                alt="Lanskap pertanian dan fasilitas pengolahan sumber daya di Jepang"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/25 via-transparent to-transparent" />
+            </div>
           </div>
           <div className="max-w-2xl text-[1rem] leading-8 text-ink/65">
             <p>
@@ -191,21 +194,7 @@ export default function CompanyProfilePage() {
             <p className="mt-5 text-[1rem] leading-8 text-ink/60">TOKYO8 Indonesia bekerja sama dengan organisasi dan pelaku pertanian untuk memperluas penerapan solusi biologis di Indonesia.</p>
           </div>
 
-          <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden border border-ink/[0.08] bg-ink/[0.08] sm:grid-cols-3 lg:grid-cols-5">
-            {partners.map((partner) => (
-              <figure key={partner.name} className="flex min-h-36 items-center justify-center bg-white p-5 sm:min-h-40 sm:p-6">
-                <Image
-                  src={partner.src}
-                  alt={partner.name}
-                  width={partner.width}
-                  height={partner.height}
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                  className="max-h-20 max-w-full object-contain"
-                  style={{ height: "auto", width: "auto" }}
-                />
-              </figure>
-            ))}
-          </div>
+          <PartnerCarousel />
         </div>
       </section>
 
