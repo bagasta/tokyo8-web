@@ -73,5 +73,5 @@ body {
 .doc-scroll::-webkit-scrollbar-thumb { background: rgba(20,136,157,0.3); border-radius: 8px; }
 .doc-scroll::-webkit-scrollbar-track { background: transparent; }
 
-.partner-logo-track { animation: partnerLogoScroll 26s linear infinite; }
-.partner-logo-track:hover { animation-play-state: paused; }
+.partner-logo-track { animation: partnerLogoScroll 32s linear infinite; }
+.partner-logo-marquee:hover .partner-logo-track { animation-play-state: paused; }

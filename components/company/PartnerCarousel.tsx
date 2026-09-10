@@ -10,22 +10,22 @@ const partners = [
 
 export default function PartnerCarousel() {
   return (
-    <div aria-label="Mitra TOKYO8 Indonesia" className="mt-12 overflow-hidden rounded-lg border border-ink/[0.08] bg-white">
-      <div className="partner-logo-track flex w-max motion-reduce:transform-none">
+    <div aria-label="Mitra TOKYO8 Indonesia" className="partner-logo-marquee mt-12 overflow-hidden">
+      <div className="partner-logo-track flex w-max">
         {[false, true].map((duplicate) => (
           <div key={String(duplicate)} aria-hidden={duplicate} className="flex shrink-0">
             {partners.map((partner) => (
               <figure
                 key={`${duplicate}-${partner.name}`}
-                className="flex h-36 w-[min(72vw,17rem)] shrink-0 items-center justify-center border-r border-ink/[0.08] p-7 sm:h-40 sm:w-[min(33.333vw,15.5rem)] lg:h-44 lg:w-[min(20vw,15.5rem)]"
+                className="flex h-32 w-[45vw] shrink-0 items-center justify-center px-7 sm:h-36 sm:w-[28vw] sm:px-9 lg:h-40 lg:w-[min(20vw,15.5rem)] lg:px-10"
               >
                 <Image
                   src={partner.src}
                   alt={duplicate ? "" : partner.name}
                   width={partner.width}
                   height={partner.height}
-                  sizes="(max-width: 640px) 72vw, (max-width: 1024px) 33vw, 20vw"
-                  className="max-h-20 max-w-full object-contain sm:max-h-24"
+                  sizes="(max-width: 640px) 45vw, (max-width: 1024px) 28vw, 20vw"
+                  className="max-h-18 max-w-full object-contain sm:max-h-20 lg:max-h-24"
                   style={{ height: "auto", width: "auto" }}
                 />
               </figure>
