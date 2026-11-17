@@ -6,19 +6,19 @@ Tidak sepenuhnya. TOKYO8 bersinergi dengan pupuk makro (NPK, Urea) untuk membant
 
 ## Berapa lama efeknya terlihat?
 
-Pemulihan struktur tanah bersifat bertahap dan bergantung pada kondisi lahan masing-masing. Pengguna umumnya melaporkan perubahan pada tanah setelah 1-2 musim tanam.
+Pemulihan struktur tanah berlangsung bertahap. Waktu perubahan dapat berbeda menurut kondisi lahan dan praktik budidaya.
 
 ## Apakah aman untuk tanah dan tanaman?
 
-Ya. TOKYO8 berbasis mikroba baik dan diproduksi dengan standar JAS Organik. Tidak mengandung bahan kimia sintetis berbahaya.
+TOKYO8 berbasis mikroba. Ikuti petunjuk penggunaan pada kemasan atau konsultasikan kondisi lahan dengan tim TOKYO8.
 
 ## Di mana bisa mendapatkan TOKYO8?
 
-Melalui distributor resmi, kios saprotan mitra, atau pemesanan langsung via WhatsApp tim penjualan TOKYO8.
+Pembelian satuan tersedia melalui tautan Tokopedia, Shopee, dan TikTok Shop di bagian Kontak dan Pembelian pada situs resmi. Untuk distribusi dan kebutuhan kebun, hubungi tim bisnis TOKYO8.
 
-## Apakah bisa digunakan di semua jenis tanaman?
+## Untuk tanaman apa saja TOKYO8 digunakan?
 
-Ya. TOKYO8 telah digunakan pada berbagai jenis tanaman: padi, hortikultura, sawit, karet, dan tanaman perkebunan lainnya.
+TOKYO8 telah digunakan pada padi, tanaman hortikultura, sawit, dan karet. Panduan aplikasi mengikuti jenis tanaman dan kondisi lahan.
 
 ## Bagaimana cara mengaplikasikannya?
 

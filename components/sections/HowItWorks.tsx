@@ -1,97 +1,66 @@
-"use client";
-import { useState, useEffect } from "react";
-import { Beaker, Sprout, Shield } from "@/components/ui/icons";
+import { copy, type Locale } from "@/lib/locales";
 
-type Particle = { left: number; delay: number; duration: number; size: number; opacity: number };
-
-const createParticles = (): Particle[] =>
-  Array.from({ length: 20 }, (_, i) => ({
-    left: (i / 20) * 100 + Math.random() * 3,
-    delay: Math.random() * 6,
-    duration: 5 + Math.random() * 5,
-    size: 3 + Math.random() * 4,
-    opacity: 0.06 + Math.random() * 0.1,
-  }));
-
-const steps = [
+function getSteps(locale: Locale) {
+  return [
   {
-    n: "01",
-    icon: <Beaker size={24} />,
-    title: "Inokulasi Tanah",
-    desc: "Mikroba aktif dimasukkan langsung ke zona akar untuk membangun ekosistem tanah dari dalam.",
+    title: copy(locale, "Inokulasi tanah", "Introduce microbes to the soil", "土壌への微生物の導入"),
+    desc: copy(locale, "Mikroba aktif dimasukkan langsung ke zona akar untuk membangun ekosistem tanah dari dalam.", "Active microbes are introduced into the root zone to support the soil ecosystem.", "活性のある微生物を根の周辺に施用し、土壌の生態系を支えます。"),
   },
   {
-    n: "02",
-    icon: <Sprout size={24} />,
-    title: "Aktivasi Perakaran",
-    desc: "Konsorsium mikroba bekerja memperluas jangkauan akar agar tanaman lebih optimal menyerap nutrisi.",
+    title: copy(locale, "Aktivasi perakaran", "Support root activity", "根の働きをサポート"),
+    desc: copy(locale, "Konsorsium mikroba bekerja memperluas jangkauan akar agar tanaman lebih optimal menyerap nutrisi.", "The microbial community supports root development and helps plants take up nutrients.", "微生物の働きが根の発達を支え、植物の養分吸収を助けます。"),
   },
   {
-    n: "03",
-    icon: <Shield size={24} />,
-    title: "Ketahanan Jangka Panjang",
-    desc: "Populasi mikroba tumbuh secara mandiri, menjaga kesuburan tanah musim demi musim.",
+    title: copy(locale, "Ketahanan jangka panjang", "Support soil over time", "長期的な土づくり"),
+    desc: copy(locale, "Populasi mikroba tumbuh secara mandiri, menjaga kesuburan tanah musim demi musim.", "The microbial population grows and helps maintain soil fertility across growing seasons.", "微生物が増殖し、作期を重ねても土壌の肥沃度を保つのに役立ちます。"),
   },
 ];
 
-export default function HowItWorks() {
-  // Client-only: random values must not run during SSR.
-  const [particles, setParticles] = useState<Particle[]>([]);
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setParticles(createParticles()));
-    return () => cancelAnimationFrame(frame);
-  }, []);
+}
 
+export default function HowItWorks({ locale }: { locale: Locale }) {
   return (
-    <section
-      id="cara-kerja"
-      className="relative overflow-hidden"
-      style={{ background: "linear-gradient(180deg, #071a26 0%, #0a2535 45%, #0d3040 100%)" }}
-    >
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{ backgroundImage: "url(/mikroba-bg.png)", backgroundSize: "600px", backgroundRepeat: "repeat", opacity: 0.04, mixBlendMode: "screen" }}
-      />
-      <div aria-hidden className="absolute inset-0 pointer-events-none overflow-hidden">
-        {particles.map((p, i) => (
-          <div key={i} className="absolute rounded-full" style={{
-            left: p.left + "%", top: "-20px",
-            width: p.size + "px", height: p.size * 3 + "px",
-            background: `linear-gradient(180deg, rgba(27,208,250,${p.opacity}) 0%, rgba(27,208,250,0) 100%)`,
-            animation: `microbeDrop ${p.duration}s ${p.delay}s linear infinite`,
-          }} />
-        ))}
-      </div>
-      <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-transparent to-ink/70" />
-      <div className="absolute inset-x-0 top-0 h-20 pointer-events-none bg-gradient-to-b from-ink/45 to-transparent" />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10 py-24 lg:py-32">
-        <div className="text-center max-w-2xl mx-auto">
-          <h2 className="text-[2.2rem] font-semibold leading-[1.1] text-white sm:text-[3rem]">
-            Cara kerjanya<br />sederhana.
-          </h2>
-          <p className="mt-5 text-[1rem] leading-7 text-white/60">
-            Pendekatan biologis yang memperbaiki tanah dari dalam — bukan menutupi gejalanya.
-          </p>
-        </div>
-
-        <div className="mt-[4.5rem] grid gap-5 md:grid-cols-3 lg:gap-8">
-          {steps.map((s) => (
-            <div
-              key={s.n}
-              className="group relative rounded-lg border border-white/[0.11] p-8 backdrop-blur-md transition-all hover:border-azure-200/35 lg:p-10"
-              style={{ background: "rgba(255,255,255,0.055)" }}
-            >
-              <div className="flex items-start justify-between mb-8">
-                <span className="grid h-12 w-12 place-items-center rounded-md bg-azure-100/15 text-azure-100 ring-1 ring-azure-100/20">
-                  {s.icon}
-                </span>
-                <span className="text-5xl font-semibold tabular-nums text-white/[0.07]">{s.n}</span>
+    <section id="cara-kerja" className="border-y border-black/15 bg-white">
+      <div className="mx-auto w-full max-w-7xl px-6 py-10 lg:px-10 lg:py-14">
+        <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">
+          {copy(locale, "Cara kerja TOKYO8", "How TOKYO8 works", "TOKYO8の仕組み")}
+        </h2>
+        <div className="mt-6 grid items-center gap-6 md:grid-cols-[0.85fr_1.15fr] lg:gap-10">
+          <figure className="border border-black/15">
+            <svg viewBox="0 0 420 245" role="img" aria-label={copy(locale, "Ilustrasi penampang tanah dengan mikroba berwarna biru di sekitar akar tanaman", "Soil cross-section showing microbes around plant roots", "植物の根の周囲にいる微生物を示した土壌断面図")} className="h-auto w-full">
+              <path d="M0 90H420V245H0Z" fill="var(--color-tokyo)" fillOpacity=".16" />
+              <path d="M0 90H420" stroke="currentColor" strokeOpacity=".35" />
+              <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M198 94c1-18 3-39 2-60m0 36c-9-24-26-34-47-33 8 21 23 33 47 33zm0-13c7-24 25-36 49-38-6 22-23 36-49 38z" strokeWidth="3" />
+                <path d="M198 89c-2 22-3 45-20 66-11 16-15 37-28 59m47-103c4 29 20 41 28 57s6 33 16 47m-47-90c-13 10-28 14-39 27s-15 27-27 34m70-73c14 7 23 10 34 24s29 19 37 36m-83-36c-3 24-5 39 4 56m-34-44c-21 4-32 14-42 28m111-10c-1 16-10 21-8 34m14-67c16 2 27 4 38 15" strokeWidth="2.6" />
+                <path d="M156 152l-21 3m42 2-22 8m9 17-1 18m-13 14-13 6m51-31 9 17m39-6 14 6m-29-19-15 9m48-39 17 1m-9 9 4 14m-37-45 1-13m-75 43-10 5" strokeWidth="1.5" />
+              </g>
+              <g fill="var(--color-tokyo)" stroke="currentColor" strokeWidth="1">
+                <circle cx="161" cy="113" r="4" /><circle cx="137" cy="130" r="3" />
+                <circle cx="172" cy="139" r="4" /><circle cx="130" cy="162" r="4" />
+                <circle cx="154" cy="176" r="3" /><circle cx="119" cy="196" r="4" />
+                <circle cx="173" cy="205" r="4" /><circle cx="203" cy="169" r="4" />
+                <circle cx="201" cy="217" r="3" /><circle cx="221" cy="225" r="4" />
+                <circle cx="245" cy="187" r="4" /><circle cx="257" cy="211" r="3" />
+                <circle cx="266" cy="189" r="4" /><circle cx="280" cy="160" r="3" />
+                <circle cx="248" cy="119" r="4" /><circle cx="220" cy="110" r="3" />
+              </g>
+              <path d="M252 143h35l21-21" fill="none" stroke="currentColor" strokeWidth="1" />
+              <text x="309" y="119" fill="currentColor" fontSize="14">{copy(locale, "Zona akar", "Root zone", "根の周辺")}</text>
+            </svg>
+            <figcaption className="border-t border-black/15 px-4 py-2.5 text-sm">{copy(locale, "Titik biru menggambarkan mikroba di sekitar akar.", "Blue dots show microbes around the roots.", "青い点は根の周囲の微生物を示しています。")}</figcaption>
+          </figure>
+          <ol className="divide-y divide-black/15">
+          {getSteps(locale).map((step, index) => (
+            <li key={step.title} className="grid grid-cols-[2rem_1fr] gap-3 py-4 first:pt-0 last:pb-0">
+              <span aria-hidden="true" className="pt-1 text-sm font-semibold tabular-nums">{index + 1}.</span>
+              <div>
+                <h3 className="text-xl font-semibold">{step.title}</h3>
+                <p className="mt-2 max-w-lg leading-7">{step.desc}</p>
               </div>
-              <h3 className="text-[1.18rem] font-semibold text-white">{s.title}</h3>
-              <p className="mt-3 text-[0.94rem] leading-7 text-white/60">{s.desc}</p>
-            </div>
+            </li>
           ))}
+          </ol>
         </div>
       </div>
     </section>

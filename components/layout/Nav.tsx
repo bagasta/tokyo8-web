@@ -1,85 +1,40 @@
-"use client";
-import { useEffect, useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 import AiAccessMenu from "@/components/ai/AiAccessMenu";
+import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
+import { copy, localPath, type Locale } from "@/lib/locales";
 
-export default function Nav() {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", handler, { passive: true });
-    return () => window.removeEventListener("scroll", handler);
-  }, []);
-
+export default function Nav({ page = "home", locale }: { page?: "home" | "profile"; locale: Locale }) {
+  const links = [
+    { label: copy(locale, "Solusi", "Solutions", "製品・サービス"), id: "solusi" },
+    { label: copy(locale, "Cara kerja", "How it works", "仕組み"), id: "cara-kerja" },
+    { label: copy(locale, "Lapangan", "In the field", "現場"), id: "validasi" },
+    { label: copy(locale, "Kontak", "Contact", "お問い合わせ"), id: "kontak" },
+  ];
+  const profilePath = "/company-profile";
   return (
-    <header className={
-      "fixed top-0 left-0 right-0 z-30 transition-all duration-300 " +
-      (scrolled
-        ? "bg-earth-50/95 backdrop-blur-xl border-b border-ink/[0.08] shadow-sm shadow-ink/[0.03]"
-        : "bg-transparent")
-    }>
-      <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-6 lg:px-10">
-
-        <Link href="/" className="flex items-center">
-          {scrolled ? (
-            <Image
-              src="/logo-horizontal.svg"
-              alt="TOKYO8"
-              width={148}
-              height={40}
-              className=""
-              style={{ height: "2.35rem", width: "auto" }}
-              priority
-            />
-	          ) : (
-            <Image
-              src="/logo-horizontal.svg"
-              alt="TOKYO8"
-              width={136}
-              height={40}
-              className="brightness-0 invert"
-              style={{ height: "2.15rem", width: "auto" }}
-              priority
-            />
-          )}
+    <header className="site-header border-b border-black/15 bg-white">
+      <div className="mx-auto grid h-full max-w-7xl grid-cols-[auto_1fr] grid-rows-[4rem_1fr] items-center gap-x-3 px-4 sm:px-6 lg:grid-cols-[1fr_auto_1fr] lg:grid-rows-1 lg:gap-x-8 lg:px-10">
+        <Link href={page === "home" ? "#beranda" : localPath("/", locale)} className="inline-flex h-full items-center justify-self-start">
+          <Image src="/logo-horizontal.webp" alt="TOKYO8" width={640} height={360} sizes="(min-width: 1024px) 128px, 100px" className="h-12 w-auto sm:h-14 lg:h-[4.5rem]" />
         </Link>
-
-        <nav className="hidden items-center gap-7 text-[0.86rem] font-medium md:flex">
-          {[
-            { label: "Solusi", href: "#solusi" },
-            { label: "Cara Kerja", href: "#cara-kerja" },
-            { label: "Bukti Lapangan", href: "#validasi" },
-            { label: "Efisiensi", href: "#ekonomi" },
-            { label: "Kemitraan", href: "#kontak" },
-          ].map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              className={
-                "transition-colors " +
-                (scrolled ? "text-ink/60 hover:text-azure-700" : "text-white/72 hover:text-white")
-              }
-            >
-              {item.label}
-            </a>
+        <nav aria-label={copy(locale, "Navigasi utama", "Main navigation", "メインナビゲーション")} className="col-span-2 col-start-1 row-start-2 flex min-w-0 items-center justify-between gap-1 text-xs font-medium sm:justify-center sm:gap-6 sm:text-sm lg:col-span-1 lg:col-start-2 lg:row-start-1">
+          {links.map(({ label, id }) => (
+            <Link key={id} href={page === "home" ? `#${id}` : localPath(`/#${id}`, locale)} className="inline-flex min-h-11 items-center text-center leading-tight underline-offset-4 hover:underline sm:whitespace-nowrap">
+              {label}
+            </Link>
           ))}
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <AiAccessMenu scrolled={scrolled} />
-          <a
-            href="#kontak"
-            className={
-              "hidden h-10 items-center rounded-md px-5 text-sm font-semibold transition-all lg:inline-flex " +
-              (scrolled
-                ? "bg-ink text-white hover:bg-azure-800"
-                : "bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-sm hover:bg-white/25")
-            }
+          <Link
+            href={localPath(profilePath, locale)}
+            aria-current={page === "profile" ? "page" : undefined}
+            className="inline-flex min-h-11 max-w-[5.25rem] items-center text-center leading-tight underline-offset-4 hover:underline aria-[current=page]:underline sm:max-w-none sm:whitespace-nowrap"
           >
-            Hubungi Kami
-          </a>
+            {copy(locale, "Profil Perusahaan", "Company profile", "会社概要")}
+          </Link>
+        </nav>
+        <div className="col-start-2 row-start-1 flex items-center gap-2 justify-self-end lg:col-start-3">
+          <AiAccessMenu locale={locale} />
+          <LanguageSwitcher locale={locale} path={page === "home" ? "/" : profilePath} />
         </div>
       </div>
     </header>
