@@ -1,180 +1,45 @@
-"use client";
-import { useEffect, useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 import AiAccessMenu from "@/components/ai/AiAccessMenu";
 import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
-import { Menu, X } from "@/components/ui/icons";
-import { localizedPath, t, type Locale } from "@/lib/i18n";
+import { copy, localPath, type Locale } from "@/lib/locales";
 
-export default function Nav({ locale = "id", path = "/" }: { locale?: Locale; path?: string }) {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", handler, { passive: true });
-    return () => window.removeEventListener("scroll", handler);
-  }, []);
-
-  useEffect(() => {
-    if (!mobileMenuOpen) return;
-
-    const previousOverflow = document.body.style.overflow;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMobileMenuOpen(false);
-    };
-
-    document.body.style.overflow = "hidden";
-    document.addEventListener("keydown", closeOnEscape);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", closeOnEscape);
-    };
-  }, [mobileMenuOpen]);
-
-  const navItems = [
-    { label: t(locale, "nav.solutions"), href: localizedPath(locale, "/#solusi") },
-    { label: t(locale, "nav.how"), href: localizedPath(locale, "/#cara-kerja") },
-    { label: t(locale, "nav.proof"), href: localizedPath(locale, "/#validasi") },
-    { label: t(locale, "nav.economy"), href: localizedPath(locale, "/#ekonomi") },
-    { label: t(locale, "nav.partnership"), href: localizedPath(locale, "/#kontak") },
-    { label: t(locale, "nav.profile"), href: localizedPath(locale, "/company-profile") },
+export default function Nav({ page = "home", locale }: { page?: "home" | "profile"; locale: Locale }) {
+  const links = [
+    { label: copy(locale, "Solusi", "Solutions", "製品・サービス"), id: "solusi" },
+    { label: copy(locale, "Cara kerja", "How it works", "仕組み"), id: "cara-kerja" },
+    { label: copy(locale, "Lapangan", "In the field", "現場"), id: "validasi" },
+    { label: copy(locale, "Kontak", "Contact", "お問い合わせ"), id: "kontak" },
   ];
-
+  const profilePath = "/company-profile";
   return (
-    <header className={
-      "fixed top-0 left-0 right-0 z-30 transition-all duration-300 " +
-      (scrolled
-        ? "border-b border-ink/[0.08] bg-earth-50/95 shadow-sm shadow-ink/[0.03] backdrop-blur-xl"
-        : "border-b border-white/10 bg-ink/25 backdrop-blur-md")
-    }>
-      <div className="mx-auto flex h-20 w-full max-w-[90rem] items-center px-5 sm:px-6 lg:px-10">
-
-        <Link href={localizedPath(locale)} className="flex shrink-0 items-center">
-          {scrolled ? (
-            <Image
-              src="/logo-horizontal.svg"
-              alt="TOKYO8"
-              width={184}
-              height={80}
-              className=""
-              style={{ height: "4rem", width: "auto" }}
-              priority
-            />
-	          ) : (
-            <Image
-              src="/logo-horizontal.svg"
-              alt="TOKYO8"
-              width={184}
-              height={80}
-              className="brightness-0 invert"
-              style={{ height: "4rem", width: "auto" }}
-              priority
-            />
-          )}
+    <header className="site-header border-b border-black/15 bg-white">
+      <div className="mx-auto grid h-full max-w-7xl grid-cols-[auto_1fr] grid-rows-[4rem_1fr] items-center gap-x-3 px-4 sm:px-6 lg:grid-cols-[1fr_auto_1fr] lg:grid-rows-1 lg:gap-x-8 lg:px-10">
+        <Link href={page === "home" ? "#beranda" : localPath("/", locale)} className="inline-flex h-full items-center justify-self-start">
+          <Image src="/logo-horizontal.webp" alt="TOKYO8" width={640} height={360} sizes="(min-width: 1024px) 128px, 100px" className="h-12 w-auto sm:h-14 lg:h-[4.5rem]" />
         </Link>
-
-        <nav className={
-          "ml-auto hidden items-center gap-6 text-[0.84rem] font-medium xl:flex 2xl:gap-7 " +
-          (scrolled ? "text-ink/65" : "text-white/75")
-        }>
-          {navItems.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              className={
-                "whitespace-nowrap transition-colors " +
-                (scrolled ? "hover:text-azure-800" : "hover:text-white")
-              }
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="ml-6 hidden shrink-0 items-center gap-5 xl:flex">
-          <LanguageSwitcher locale={locale} path={path} scrolled={scrolled} />
-          <AiAccessMenu scrolled={scrolled} />
-          <Link
-            href={localizedPath(locale, "/#kontak")}
-            className={
-              "hidden items-center text-[0.84rem] font-semibold transition-colors 2xl:inline-flex " +
-              (scrolled
-                ? "text-ink hover:text-azure-800"
-                : "text-white hover:text-azure-200")
-            }
-          >
-            {t(locale, "nav.contact")}
-          </Link>
-        </div>
-
-        <button
-          type="button"
-          aria-expanded={mobileMenuOpen}
-          aria-controls="mobile-navigation"
-          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-          onClick={() => setMobileMenuOpen((open) => !open)}
-          className={
-            "ml-auto inline-flex h-11 w-11 items-center justify-center transition-colors xl:hidden " +
-            (scrolled ? "text-ink hover:text-azure-800" : "text-white hover:text-azure-200")
-          }
-        >
-          {mobileMenuOpen ? <X size={22} /> : <Menu size={23} />}
-        </button>
-      </div>
-
-      {mobileMenuOpen ? (
-        <div
-          id="mobile-navigation"
-          className={
-            "max-h-[calc(100vh-5rem)] overflow-y-auto border-t xl:hidden " +
-            (scrolled ? "border-ink/[0.08] bg-earth-50/98 text-ink" : "border-white/10 bg-ink/[0.98] text-white")
-          }
-        >
-          <div className="mx-auto w-full max-w-[90rem] px-5 pb-6 pt-2 sm:px-6">
-            <nav aria-label="Mobile navigation">
-              {navItems.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={
-                    "flex min-h-12 items-center border-b text-[0.97rem] font-medium transition-colors " +
-                    (scrolled
-                      ? "border-ink/[0.08] text-ink/75 hover:text-azure-800"
-                      : "border-white/10 text-white/80 hover:text-white")
-                  }
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-
-            <div className={"mt-4 flex flex-col gap-1 border-b pb-4 " + (scrolled ? "border-ink/[0.08]" : "border-white/10")}>
-              <div className="flex min-h-12 items-center justify-between">
-                <span className={"text-[0.72rem] font-semibold uppercase tracking-[0.12em] " + (scrolled ? "text-ink/45" : "text-white/45")}>{t(locale, "nav.language")}</span>
-                <LanguageSwitcher locale={locale} path={path} scrolled={scrolled} showLabel />
-              </div>
-              <div className="flex min-h-12 items-center justify-between">
-                <span className={"text-[0.72rem] font-semibold uppercase tracking-[0.12em] " + (scrolled ? "text-ink/45" : "text-white/45")}>{t(locale, "nav.information")}</span>
-                <AiAccessMenu scrolled={scrolled} showLabel />
-              </div>
-            </div>
-
-            <Link
-              href={localizedPath(locale, "/#kontak")}
-              onClick={() => setMobileMenuOpen(false)}
-              className={
-                "mt-4 inline-flex min-h-11 items-center text-[0.95rem] font-semibold transition-colors " +
-                (scrolled ? "text-azure-800 hover:text-azure-600" : "text-azure-200 hover:text-white")
-              }
-            >
-              {t(locale, "nav.contact")}
+        <nav aria-label={copy(locale, "Navigasi utama", "Main navigation", "メインナビゲーション")} className="col-span-2 col-start-1 row-start-2 flex min-w-0 items-center justify-between gap-1 text-xs font-medium sm:justify-center sm:gap-6 sm:text-sm lg:col-span-1 lg:col-start-2 lg:row-start-1">
+          {links.map(({ label, id }) => (
+            <Link key={id} href={page === "home" ? `#${id}` : localPath(`/#${id}`, locale)} className="inline-flex min-h-11 items-center text-center leading-tight underline-offset-4 hover:underline sm:whitespace-nowrap">
+              {label}
             </Link>
-          </div>
+          ))}
+          <Link
+            href={localPath(profilePath, locale)}
+            aria-current={page === "profile" ? "page" : undefined}
+            className="inline-flex min-h-11 max-w-[5.25rem] items-center text-center leading-tight underline-offset-4 hover:underline aria-[current=page]:underline sm:max-w-none sm:whitespace-nowrap"
+          >
+            {copy(locale, "Profil Perusahaan", "Company profile", "会社概要")}
+          </Link>
+          <Link href="https://www.tokyo8global.com/en/" className="inline-flex min-h-11 items-center text-center leading-tight underline-offset-4 hover:underline sm:whitespace-nowrap">
+            Tokyo8 Global
+          </Link>
+        </nav>
+        <div className="col-start-2 row-start-1 flex items-center gap-2 justify-self-end lg:col-start-3">
+          <AiAccessMenu locale={locale} />
+          <LanguageSwitcher locale={locale} path={page === "home" ? "/" : profilePath} />
         </div>
-      ) : null}
+      </div>
     </header>
   );
 }

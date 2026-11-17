@@ -1,37 +1,47 @@
 import type { NextConfig } from "next";
+import { aiDocs } from "./data/ai-docs";
+import { absoluteUrl } from "./lib/seo";
+import { locales, localPath } from "./lib/locales";
 
-const isDevelopment = process.env.NODE_ENV !== "production";
-const contentSecurityPolicy = [
-  "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "font-src 'self' data:",
-  "connect-src 'self'",
-  "media-src 'self'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'none'",
-  "upgrade-insecure-requests",
-].join("; ");
-
-const securityHeaders = [
-  { key: "Content-Security-Policy", value: contentSecurityPolicy },
-  { key: "Strict-Transport-Security", value: "max-age=31536000" },
-  { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "X-Frame-Options", value: "DENY" },
-  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "Permissions-Policy", value: "camera=(), geolocation=(), microphone=(), payment=(), usb=()" },
-  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
-  { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
+const pages = ["/", "/company-profile", "/ai-ready", ...aiDocs.map(({ slug }) => `/ai/${slug}`)];
+const oldImagePaths = [
+  "/favicon.ico",
+  "/logo-horizontal.svg",
+  "/logo-square.svg",
+  "/docs/nuang-mikroba.jpg",
+  "/docs/padi.jpg",
+  "/docs/walking.jpg",
+  "/docs/pegang-padi.png",
+  "/docs/pegang-kol.png",
 ];
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  poweredByHeader: false,
+  async redirects() {
+    return [
+      ...[...pages, "/llms.txt"].map((path) => ({
+        source: path === "/" ? "/id" : `/id${path}`,
+        destination: path,
+        permanent: true,
+      })),
+      ...oldImagePaths.map((source) => ({
+        source,
+        destination: source.slice(0, source.lastIndexOf(".")) + ".webp",
+        permanent: true,
+      })),
+    ];
+  },
+  async rewrites() {
+    return pages.map((path) => ({
+      source: path,
+      destination: path === "/" ? "/id" : `/id${path}`,
+    }));
+  },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return locales.flatMap((locale) => aiDocs.map(({ slug }) => ({
+      source: localPath(`/ai/${slug}.md`, locale),
+      headers: [{ key: "Link", value: `<${absoluteUrl(localPath(`/ai/${slug}`, locale))}>; rel="canonical"` }],
+    })));
   },
 };
 

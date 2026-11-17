@@ -1,31 +1,67 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import HomePage from "@/components/pages/HomePage";
-import { isLocale, localeMeta, locales, localizedPath } from "@/lib/i18n";
+import Nav from "@/components/layout/Nav";
+import Footer from "@/components/layout/Footer";
+import Hero from "@/components/sections/Hero";
+import PartnerLogos from "@/components/sections/PartnerLogos";
+import Solutions from "@/components/sections/Solutions";
+import HowItWorks from "@/components/sections/HowItWorks";
+import DocsGallery from "@/components/sections/DocsGallery";
+import Economics from "@/components/sections/Economics";
+import ContactSection from "@/components/sections/ContactSection";
+import Faq from "@/components/sections/Faq";
+import StructuredData from "@/components/seo/StructuredData";
+import { absoluteUrl, homeMetadata, jsonLd, shareMetadata } from "@/lib/seo";
+import { copy, localeAlternates, localPath } from "@/lib/locales";
+import { routeLocale, type LocaleParams } from "@/lib/route-locale";
 
-type Props = { params: Promise<{ locale: string }> };
-
-const metadataByLocale = {
-  en: { title: "TOKYO8 — Japanese Microbial Technology for Sustainable Agriculture", description: "TOKYO8 is a Japanese microbial biofertilizer and biostimulant for healthier soil, efficient nutrient uptake, and resilient agriculture in Indonesia." },
-  ja: { title: "TOKYO8 — 持続可能な農業のための日本の微生物技術", description: "TOKYO8は、健やかな土壌、効率的な養分吸収、持続可能な農業を支える日本の微生物技術です。" },
-} as const;
-
-export function generateStaticParams() { return locales.filter((locale) => locale !== "id").map((locale) => ({ locale })); }
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  if (!isLocale(locale) || locale === "id") return {};
-  const copy = metadataByLocale[locale];
+export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
+  const locale = await routeLocale(params);
+  const { title, description } = homeMetadata(locale);
+  const path = localPath("/", locale);
   return {
-    title: copy.title,
-    description: copy.description,
-    alternates: { canonical: localizedPath(locale), languages: { id: "/", en: "/en", ja: "/ja", "x-default": "/" } },
-    openGraph: { locale: localeMeta[locale].ogLocale, title: copy.title, description: copy.description, url: localizedPath(locale) },
+    title: { absolute: title },
+    description,
+    alternates: {
+      canonical: path,
+      languages: localeAlternates("/"),
+      types: {
+        "text/plain": localPath("/llms.txt", locale),
+        "text/markdown": localPath("/ai/produk/tokyo8.md", locale),
+      },
+    },
+    ...shareMetadata(path, title, description, locale),
   };
 }
 
-export default async function LocalizedHome({ params }: Props) {
-  const { locale } = await params;
-  if (!isLocale(locale) || locale === "id") notFound();
-  return <HomePage locale={locale} />;
+export default async function Home({ params }: LocaleParams) {
+  const locale = await routeLocale(params);
+  const { description } = homeMetadata(locale);
+  const url = absoluteUrl(localPath("/", locale));
+  return (
+    <div className="home-page min-h-screen">
+      <StructuredData data={[
+        { ...jsonLd.organization, description },
+        { ...jsonLd.website, description, inLanguage: ["id", "en", "ja"] },
+        {
+          ...jsonLd.product,
+          description,
+          url,
+          name: copy(locale, "TOKYO8 Pupuk Hayati", "TOKYO8 Biofertilizer", "TOKYO8 微生物肥料"),
+          category: copy(locale, "Pupuk hayati dan biostimulan mikroba", "Microbial biofertilizer and biostimulant", "微生物肥料・バイオスティミュラント"),
+        },
+      ]} />
+      <Nav locale={locale} />
+      <main>
+        <Hero locale={locale} />
+        <Solutions locale={locale} />
+        <HowItWorks locale={locale} />
+        <DocsGallery locale={locale} />
+        <Economics locale={locale} />
+        <PartnerLogos variant="home" locale={locale} />
+        <ContactSection locale={locale} />
+        <Faq locale={locale} />
+      </main>
+      <Footer locale={locale} />
+    </div>
+  );
 }

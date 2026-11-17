@@ -6,6 +6,14 @@
 
 TOKYO8 bekerja dari dalam tanah — memperbaiki struktur dan ekosistem mikroba, bukan menutupi gejala. Produk mendukung tanah lebih hidup, gembur, dan akar yang lebih siap menyerap nutrisi.
 
+## Apa bedanya pupuk organik, pupuk hayati, dan biostimulan?
+
+- Pupuk organik berasal dari bahan organik dan digunakan untuk memasok hara atau memperbaiki kondisi tanah.
+- Pupuk hayati mengandalkan mikroorganisme hidup untuk mendukung proses biologis di tanah.
+- Biostimulan membantu proses alami tanaman, misalnya pemanfaatan nutrisi.
+
+TOKYO8 adalah pupuk hayati dan biostimulan berbasis mikroba. Gunakan bersama program pemupukan yang sesuai dengan jenis tanaman dan kondisi lahan.
+
 ## Untuk siapa
 
 - Petani mandiri & pemilik kios saprotan

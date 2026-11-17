@@ -16,7 +16,7 @@ export const aiDocGroups: AiDocGroup[] = [
     category: "Produk",
     color: "bg-azure-500",
     items: [
-      { slug: "produk/tokyo8", title: "Apa itu TOKYO8", description: "Ringkasan produk, manfaat utama, dan untuk siapa.", category: "Produk" },
+      { slug: "produk/tokyo8", title: "Pupuk Hayati dan Biostimulan Mikroba", description: "Kenali TOKYO8, bedanya dengan pupuk organik, dan cara menggunakannya bersama NPK atau urea.", category: "Produk" },
       { slug: "produk/kandungan-mikroba", title: "Kandungan 1.500+ Strain", description: "Penjelasan konsorsium mikroba dan kenapa keragaman penting.", category: "Produk" },
       { slug: "produk/sertifikasi-jas", title: "Sertifikasi JAS Organik", description: "Apa arti sertifikasi JAS dan implikasinya.", category: "Produk" },
     ],

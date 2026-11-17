@@ -1,106 +1,57 @@
-import { Bot, Building2, Store, MessageCircle, ArrowRight, ExternalLink, Calendar } from "@/components/ui/icons";
-import { t, type Locale } from "@/lib/i18n";
+import Image from "next/image";
+import { copy, type Locale } from "@/lib/locales";
 
-const channels = (locale: Locale) => [
+function contactChannels(locale: Locale) {
+  return [
   {
-    icon: <Bot size={20} />,
-    accent: "bg-[#25D366]",
-    title: t(locale, "contact.aiTitle"), desc: t(locale, "contact.aiBody"), cta: t(locale, "contact.chat"),
-    ctaIcon: <MessageCircle size={15} />,
-    ctaColor: "bg-[#25D366] hover:bg-[#20bd5a] text-white",
+    title: copy(locale, "Konsultasi pertanian", "Farm advice", "栽培相談"),
+    desc: copy(locale, "Tanyakan dosis dan cara aplikasi melalui WhatsApp.", "Ask about application rates and methods on WhatsApp.", "使用量や施用方法はWhatsAppでご相談ください。"),
+    cta: copy(locale, "Konsultasi via WhatsApp", "Get advice on WhatsApp", "WhatsAppで相談"),
     href: "https://wa.me/6282221000089",
+    buttonStyle: "border-tokyo bg-tokyo hover:border-black",
   },
   {
-    icon: <Building2 size={20} />,
-    accent: "bg-azure-700",
-    title: t(locale, "contact.partnerTitle"), desc: t(locale, "contact.partnerBody"), cta: t(locale, "contact.business"),
-    ctaIcon: <ArrowRight size={15} />,
-    ctaColor: "bg-azure-700 hover:bg-azure-600 text-white",
+    title: copy(locale, "Kemitraan dan distributor", "Partnerships and distribution", "提携・販売代理店"),
+    desc: copy(locale, "Untuk perkebunan, distributor wilayah, dan program ketahanan pangan desa.", "For plantations, regional distributors, and village food security programs.", "農園、地域の販売代理店、村落の食料安全保障事業向けです。"),
+    cta: copy(locale, "Hubungi tim bisnis", "Contact our business team", "法人窓口に問い合わせ"),
     href: "https://wa.me/6285156549760",
+    buttonStyle: "border-black bg-white hover:bg-tokyo",
   },
-  {
-    icon: <Store size={20} />,
-    accent: "bg-earth-700",
-    title: t(locale, "contact.retailTitle"), desc: t(locale, "contact.retailBody"), cta: t(locale, "contact.buy"),
-    ctaIcon: <ExternalLink size={15} />,
-    ctaColor: "bg-earth-700 hover:bg-earth-500 text-white",
-    href: "https://www.tokopedia.com/tokyo8-indonesia",
-  },
+];
+}
+
+const marketplaces = [
+  { name: "Tokopedia", file: "tokopedia.webp", href: "https://www.tokopedia.com/tokyo8-indonesia" },
+  { name: "Shopee", file: "shopee.webp", href: "https://s.shopee.co.id/9KjgCB9FSV" },
+  { name: "TikTok Shop", file: "tiktok.webp", href: "https://vt.tiktok.com/ZSpGuJrwy/?page=Mall" },
 ];
 
 export default function ContactSection({ locale }: { locale: Locale }) {
   return (
-    <section id="kontak" className="relative border-t border-ink/[0.06] bg-white">
-      <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
-
-        <div className="text-center max-w-lg mx-auto">
-          <h2 className="text-[2.2rem] font-semibold leading-[1.1] text-ink sm:text-[3rem]">
-            {t(locale, "contact.title")}
-          </h2>
-          <p className="mt-5 text-[1rem] leading-7 text-ink/60">
-            {t(locale, "contact.body")}
-          </p>
-        </div>
-
-        <div className="mx-auto mt-14 grid max-w-4xl gap-4 md:grid-cols-3">
-          {channels(locale).map((ch) => (
-            <div
-              key={ch.title}
-              className="flex flex-col rounded-lg bg-earth-50 p-7 ring-1 ring-ink/[0.07] transition-all hover:-translate-y-0.5 hover:bg-white hover:shadow-lg hover:shadow-ink/[0.05] hover:ring-azure-200"
-            >
-              <span className={"mb-5 grid h-11 w-11 place-items-center rounded-md text-white " + ch.accent}>
-                {ch.icon}
-              </span>
-              <h3 className="text-[1rem] font-semibold text-ink">{ch.title}</h3>
-              <p className="mt-2 flex-1 text-[0.88rem] leading-6 text-ink/60">{ch.desc}</p>
-              <a
-                href={ch.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={"mt-5 inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 text-[0.85rem] font-semibold transition-colors " + ch.ctaColor}
-              >
-                {ch.ctaIcon}
-                {ch.cta}
+    <section id="kontak" className="bg-white">
+      <div className="mx-auto w-full max-w-7xl px-6 py-10 lg:px-10 lg:py-14">
+        <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">{copy(locale, "Kontak dan pembelian", "Contact and buying options", "お問い合わせ・ご購入")}</h2>
+        <div className="mt-7 grid gap-7 md:grid-cols-[1fr_1fr_auto] lg:gap-10">
+          {contactChannels(locale).map(({ title, desc, cta, href, buttonStyle }) => (
+            <div key={title} className="flex flex-col border-t border-black/20 pt-4">
+              <h3 className="text-lg font-semibold">{title}</h3>
+              <p className="mt-2 flex-1 text-sm leading-6">{desc}</p>
+              <a href={href} target="_blank" rel="noreferrer" className={`mt-5 inline-flex min-h-12 items-center self-start rounded-sm border px-5 py-2.5 text-sm font-semibold underline-offset-4 hover:underline ${buttonStyle}`}>
+                {cta}
               </a>
             </div>
           ))}
-        </div>
-      </div>
-
-      {/* CTA bar */}
-      <div className="relative overflow-hidden bg-ink">
-        <div
-          className="absolute inset-0 opacity-[0.035]"
-          style={{ backgroundImage: "url(/mikroba-bg.png)", backgroundSize: "520px", backgroundRepeat: "repeat" }}
-        />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-azure-400/70 to-transparent" />
-
-        <div className="relative mx-auto flex max-w-7xl flex-col gap-7 px-6 py-9 md:flex-row md:items-center md:justify-between lg:px-10">
-          <div className="max-w-2xl">
-            <div className="mb-3 h-1 w-14 rounded-full bg-azure-500" />
-            <p className="text-[1.35rem] font-semibold leading-tight text-white sm:text-[1.55rem]">
-              {t(locale, "contact.ctaTitle")}
-            </p>
-            <p className="mt-2 max-w-xl text-[0.94rem] leading-6 text-white/62">
-              {t(locale, "contact.ctaBody")}
-            </p>
-          </div>
-
-          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-            <a
-              href="#"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-azure-500 px-6 text-[0.92rem] font-semibold text-ink shadow-lg shadow-azure-500/20 transition-all hover:bg-azure-300"
-            >
-              <Calendar size={16} />
-              {t(locale, "contact.schedule")}
-            </a>
-            <a
-              href="#"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 text-[0.92rem] font-semibold text-white ring-1 ring-white/22 transition-all hover:bg-white/10 hover:ring-azure-300/55"
-            >
-              {t(locale, "contact.b2b")}
-              <ArrowRight size={16} />
-            </a>
+          <div id="pembelian" className="border-t border-black/20 pt-4">
+            <h3 className="text-lg font-semibold">{copy(locale, "Pembelian satuan", "Retail purchase", "個人でのご購入")}</h3>
+            <ul className="mt-3 flex items-center gap-3">
+              {marketplaces.map(({ name, file, href }) => (
+                <li key={name}>
+                  <a href={href} target="_blank" rel="noreferrer" aria-label={copy(locale, `Beli TOKYO8 di ${name}`, `Buy TOKYO8 on ${name}`, `${name}でTOKYO8を購入`)} title={name} className="grid size-13 place-items-center rounded-lg border border-black/15 hover:border-black">
+                    <Image src={`/marketplaces/${file}`} alt="" width={32} height={32} className="size-8 object-contain" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

@@ -1,8 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/seo";
 
-export const dynamic = "force-static";
-
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: siteConfig.title,
@@ -12,14 +10,14 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     background_color: siteConfig.brandColors.white,
-    theme_color: siteConfig.brandColors.secondary,
+    theme_color: siteConfig.brandColors.primary,
     lang: siteConfig.lang,
     categories: ["business", "productivity", "agriculture"],
     icons: [
       {
-        src: "/icon.svg",
-        sizes: "any",
-        type: "image/svg+xml",
+        src: "/logo-square.webp",
+        sizes: "640x640",
+        type: "image/webp",
         purpose: "any",
       },
     ],

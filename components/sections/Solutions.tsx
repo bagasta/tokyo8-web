@@ -1,96 +1,90 @@
 import Image from "next/image";
-import { Check, ArrowRight, ShoppingBag, Factory } from "@/components/ui/icons";
-import { lines, t, type Locale } from "@/lib/i18n";
+import Link from "next/link";
+import { copy, localPath, type Locale } from "@/lib/locales";
 
-const solutions = (locale: Locale) => [
+function getSolutions(locale: Locale) {
+  return [
   {
-    tag: t(locale, "solutions.farmerTag"), title: t(locale, "solutions.farmerTitle"), desc: t(locale, "solutions.farmerBody"),
-    image: "/docs/pegang-padi.png",
-    points: lines(locale, "solutions.farmerPoints"), cta: t(locale, "solutions.buy"),
-    icon: <ShoppingBag size={18} />,
-    featured: false,
+    tag: copy(locale, "Untuk Petani & Kebun", "For farmers and growers", "農業従事者・農場向け"),
+    title: copy(locale, "Beli Pupuk Hayati", "Buy biofertilizer", "微生物肥料を購入"),
+    desc: copy(locale, "Konsentrat mikroba siap pakai untuk diaplikasikan di lahan.", "A microbial concentrate ready for field application.", "農地にそのまま施用できる微生物濃縮液です。"),
+    image: "/docs/padi.webp",
+    imageAlt: copy(locale, "Bulir padi di lahan pertanian", "Rice heads in the field", "水田の稲穂"),
+    points: [
+      copy(locale, "Produk siap pakai, mudah diaplikasikan", "Ready to use and easy to apply", "すぐに使えて施用が簡単"),
+      copy(locale, "Bersertifikat JAS Organik", "Certified to Organic JAS standards", "有機JAS認証"),
+      copy(locale, "Tersedia eceran hingga grosir", "Available in retail and wholesale quantities", "小売・卸売に対応"),
+    ],
+    cta: copy(locale, "Beli Produk", "Buy TOKYO8", "TOKYO8を購入"),
+    href: "#pembelian",
   },
   {
-    tag: t(locale, "solutions.estateTag"), title: t(locale, "solutions.estateTitle"), desc: t(locale, "solutions.estateBody"),
-    image: "/docs/nuang-mikroba.jpg",
-    points: lines(locale, "solutions.estatePoints"), cta: t(locale, "solutions.factory"),
-    icon: <Factory size={18} />,
-    featured: true,
+    tag: copy(locale, "Untuk Perkebunan & Estate", "For plantations and estates", "大規模農園向け"),
+    title: copy(locale, "Sewa Pabrik Portabel (LCU)", "Rent a portable production unit (LCU)", "可搬型生産ユニット（LCU）をレンタル"),
+    desc: copy(locale, "Produksi pupuk hayati sendiri di lokasi. Unit produksi portabel untuk kebutuhan skala besar dengan biaya jauh lebih efisien.", "Produce biofertilizer on site. The portable unit is designed for operations that need larger volumes.", "農場内で微生物肥料を生産できます。大規模な利用に対応する可搬型ユニットです。"),
+    image: "/docs/nuang-mikroba.webp",
+    imageAlt: copy(locale, "Penuangan larutan mikroba TOKYO8 di lapangan", "Pouring the TOKYO8 microbial solution in the field", "現場でTOKYO8の微生物液を注ぐ様子"),
+    points: [
+      copy(locale, "Produksi mandiri di lokasi kebun", "On-site production at your plantation", "農場内で自社生産"),
+      copy(locale, "Biaya per liter jauh lebih rendah", "Lower production cost per liter", "1リットル当たりの生産コストを削減"),
+      copy(locale, "Pendampingan teknis penuh dari tim kami", "Technical support from our team", "当社チームによる技術サポート"),
+    ],
+    cta: copy(locale, "Info Sewa Pabrik", "Portable unit rental details", "レンタルの詳細"),
+    href: "/ai/kemitraan/lcu",
   },
 ];
 
+}
+
 export default function Solutions({ locale }: { locale: Locale }) {
   return (
-    <section id="solusi" className="relative border-t border-ink/[0.06] bg-earth-50">
-      <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
+    <section id="solusi" className="relative border-t border-tokyo bg-white">
+      <div className="mx-auto w-full max-w-7xl px-6 py-12 lg:px-10 lg:py-16">
 
-        <div className="text-center max-w-xl mx-auto mb-16">
-          <span className="inline-flex items-center gap-2 text-[0.76rem] font-semibold uppercase text-azure-700">
-            <span className="h-px w-6 bg-azure-500/50" />
-            {t(locale, "solutions.eyebrow")}
-            <span className="h-px w-6 bg-azure-500/50" />
-          </span>
-          <h2 className="mt-5 text-[2.2rem] font-semibold leading-[1.08] text-ink sm:text-[3rem]">
-            {t(locale, "solutions.title")}
+        <div className="max-w-2xl mb-10">
+          <h2 className="text-[2.2rem] font-semibold leading-[1.08] text-black sm:text-[3rem]">
+            {copy(locale, "Produk dan pabrik portabel", "Products and portable production", "製品と可搬型生産ユニット")}
           </h2>
-          <p className="mt-5 text-[1rem] leading-7 text-ink/60">
-            {t(locale, "solutions.body")}
+          <p className="mt-5 text-[1rem] leading-7 text-black">
+            {copy(locale, "Pilih membeli produk siap pakai, atau produksi sendiri dengan pabrik portabel kami.", "Buy ready-to-use biofertilizer or produce it on site with a portable unit.", "すぐに使える製品の購入、または可搬型ユニットを使った現地生産を選べます。")}
           </p>
         </div>
 
-        <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2 lg:gap-7">
-          {solutions(locale).map((s) => (
+        <div className="grid gap-6 md:grid-cols-2 lg:gap-7">
+          {getSolutions(locale).map((s) => (
             <div
               key={s.title}
-              className={
-                "group relative flex flex-col overflow-hidden rounded-lg bg-white transition-all duration-300 hover:-translate-y-1 " +
-                (s.featured
-                  ? "ring-1 ring-azure-300 shadow-xl shadow-azure-900/10"
-                  : "ring-1 ring-ink/[0.08] shadow-sm hover:shadow-lg hover:shadow-ink/[0.05]")
-              }
+              className="flex flex-col border-t border-tokyo pt-4"
             >
               <div className="relative h-52 overflow-hidden">
                 <Image
                   src={s.image}
-                  alt={s.title}
+                  alt={s.imageAlt}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/45 to-transparent" />
-                <span className="absolute left-4 top-4 inline-flex items-center rounded-md bg-white/90 px-3 py-1.5 text-[0.7rem] font-semibold uppercase text-ink/70 backdrop-blur-sm">
-                  {s.tag}
-                </span>
               </div>
 
-              <div className="flex flex-col flex-1 p-7 lg:p-8">
-                <h3 className="text-[1.35rem] font-semibold text-ink">{s.title}</h3>
-                <p className="mt-3 text-[0.96rem] leading-7 text-ink/60">{s.desc}</p>
+              <div className="flex flex-1 flex-col pt-5">
+                <p className="mb-2 text-sm">{s.tag}</p>
+                <h3 className="text-[1.35rem] font-semibold text-black">{s.title}</h3>
+                <p className="mt-3 text-[0.96rem] leading-7 text-black">{s.desc}</p>
 
-                <ul className="mt-6 space-y-3 flex-1">
+                <ul className="mt-5 flex-1 list-disc space-y-2 pl-5">
                   {s.points.map((p) => (
-                    <li key={p} className="flex items-center gap-3">
-                      <span className="grid place-items-center h-5 w-5 shrink-0 rounded-md bg-azure-500/15 text-azure-600">
-                        <Check size={12} />
-                      </span>
-                      <span className="text-[0.92rem] leading-6 text-ink/70">{p}</span>
+                    <li key={p} className="text-sm leading-6">
+                      {p}
                     </li>
                   ))}
                 </ul>
 
-                <a
-                  href="#kontak"
-                  className={
-                    "mt-8 group/btn inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-[0.92rem] font-semibold transition-all " +
-                    (s.featured
-                      ? "bg-azure-600 text-white shadow-lg shadow-azure-900/15 hover:bg-azure-500"
-                      : "bg-ink/[0.05] text-ink hover:bg-ink/[0.09]")
-                  }
+                <Link
+                  href={localPath(s.href, locale)}
+                  className="mt-6 inline-flex items-center gap-2 self-start bg-tokyo px-4 py-3 text-sm font-semibold hover:underline"
                 >
-                  {s.icon}
                   {s.cta}
-                  <ArrowRight size={16} className="transition-transform group-hover/btn:translate-x-0.5" />
-                </a>
+                </Link>
               </div>
             </div>
           ))}
