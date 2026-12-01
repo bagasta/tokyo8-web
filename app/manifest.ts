@@ -15,9 +15,9 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ["business", "productivity", "agriculture"],
     icons: [
       {
-        src: "/logo-square.webp",
-        sizes: "640x640",
-        type: "image/webp",
+        src: "/icon.svg?v=microbe",
+        sizes: "any",
+        type: "image/svg+xml",
         purpose: "any",
       },
     ],

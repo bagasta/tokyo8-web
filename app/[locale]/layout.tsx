@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: { url: "/favicon.webp", type: "image/webp", sizes: "64x64" },
+    icon: { url: "/icon.svg?v=microbe", type: "image/svg+xml", sizes: "any" },
     apple: { url: "/logo-square.webp", type: "image/webp", sizes: "640x640" },
   },
 };

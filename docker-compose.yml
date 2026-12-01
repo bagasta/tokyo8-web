@@ -27,6 +27,16 @@ services:
       traefik.http.routers.tokyo8-web-www.tls.domains[0].main: www.tokyo8.id
       traefik.http.routers.tokyo8-web-www.service: tokyo8-web
       traefik.http.services.tokyo8-web.loadbalancer.server.port: "3000"
+      traefik.http.routers.tokyo8-biochar.entrypoints: web,websecure
+      traefik.http.routers.tokyo8-biochar.rule: (Host(`tokyo8.id`) || Host(`www.tokyo8.id`)) && (Path(`/biochar4palmoil`) || Path(`/biochar4palmoil/`))
+      traefik.http.routers.tokyo8-biochar.priority: "100"
+      traefik.http.routers.tokyo8-biochar.tls: "true"
+      traefik.http.routers.tokyo8-biochar.tls.certresolver: mytlschallenge
+      traefik.http.routers.tokyo8-biochar.service: tokyo8-web
+      traefik.http.routers.tokyo8-biochar.middlewares: tokyo8-biochar-redirect
+      traefik.http.middlewares.tokyo8-biochar-redirect.redirectregex.regex: '^https?://(?:www\.)?tokyo8\.id/biochar4palmoil/?(?:\?.*)?$$'
+      traefik.http.middlewares.tokyo8-biochar-redirect.redirectregex.replacement: https://sites.google.com/view/tokyo8xbiochar4palmoil/full-page-embed
+      traefik.http.middlewares.tokyo8-biochar-redirect.redirectregex.permanent: "false"
     healthcheck:
       test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
       interval: 30s

@@ -4,6 +4,14 @@ import { absoluteUrl } from "./lib/seo";
 import { locales, localPath } from "./lib/locales";
 
 const pages = ["/", "/company-profile", "/ai-ready", ...aiDocs.map(({ slug }) => `/ai/${slug}`)];
+const shortLinks = {
+  "/tokopedia": "https://www.tokopedia.com/tokyo8-indonesia",
+  "/shopee": "https://s.shopee.co.id/9KjgCB9FSV",
+  "/tiktok": "https://vt.tiktok.com/ZSpGuJrwy/?page=Mall",
+  "/instagram": "https://www.instagram.com/tokyo8_indonesia?dmpr=eHNleHVwc3d6MTV2",
+  "/facebook": "https://www.facebook.com/share/1DNxTCf5BY/",
+  "/hayati": "https://wa.me/6282221000089",
+};
 const oldImagePaths = [
   "/favicon.ico",
   "/logo-horizontal.svg",
@@ -19,6 +27,11 @@ const nextConfig: NextConfig = {
   output: "standalone",
   async redirects() {
     return [
+      ...Object.entries(shortLinks).map(([source, destination]) => ({
+        source,
+        destination,
+        permanent: false,
+      })),
       ...[...pages, "/llms.txt"].map((path) => ({
         source: path === "/" ? "/id" : `/id${path}`,
         destination: path,
